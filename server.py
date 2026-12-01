@@ -18,7 +18,7 @@ from urllib.parse import urlparse, parse_qs
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 PUBLIC_DIR = os.path.join(BASE_DIR, "public")
 DB_FILE = os.path.join(BASE_DIR, "news.db")
-PORT = 8080
+PORT = int(os.environ.get("PORT",8080))
 
 def get_db():
     conn = sqlite3.connect(DB_FILE)
