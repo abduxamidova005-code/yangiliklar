@@ -1,0 +1,2302 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KUN.XABAR — Intellektual Kunlik Yangiliklar & Sarlavhalar Portali</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              navy: '#0E1B48',      /* User color 1: Deep Royal Navy */
+              orchid: '#C18DB4',    /* User color 2: Vivid Mauve / Orchid */
+              blush: '#E2CAD8',     /* User color 3: Pearl Lilac / Blush */
+              sky: '#87A7D0',       /* User color 4: Cornflower Sky Blue */
+              slate: '#27425D',     /* User color 5: Oceanic Slate Blue */
+              abyss: '#0E1F2F'      /* User color 6: Deep Teal Abyss */
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Syne"', 'sans-serif']
+          },
+          animation: {
+            'aurora': 'aurora 20s ease-in-out infinite alternate',
+            'float-slow': 'float 7s ease-in-out infinite',
+            'marquee': 'marquee 35s linear infinite',
+            'pulse-soft': 'pulseSoft 3s ease-in-out infinite'
+          },
+          keyframes: {
+            aurora: {
+              '0%': { transform: 'scale(1) translate(0px, 0px) rotate(0deg)' },
+              '50%': { transform: 'scale(1.2) translate(50px, -30px) rotate(15deg)' },
+              '100%': { transform: 'scale(0.9) translate(-40px, 40px) rotate(-10deg)' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-8px)' },
+            },
+            marquee: {
+              '0%': { transform: 'translateX(100%)' },
+              '100%': { transform: 'translateX(-100%)' },
+            },
+            pulseSoft: {
+              '0%, 100%': { opacity: '1', transform: 'scale(1)' },
+              '50%': { opacity: '0.8', transform: 'scale(1.03)' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ================= TUNGI REJIM (DARK MODE) ================= */
+    html.dark body {
+      background-color: #0E1F2F;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(193, 141, 180, 0.38) 0%, transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(135, 167, 208, 0.40) 0%, transparent 45%),
+        radial-gradient(circle at 50% 75%, rgba(226, 202, 216, 0.25) 0%, transparent 50%),
+        radial-gradient(circle at 80% 85%, rgba(39, 66, 93, 0.75) 0%, transparent 55%),
+        radial-gradient(circle at 20% 80%, rgba(14, 27, 72, 0.85) 0%, transparent 50%);
+      background-attachment: fixed;
+      color: #E2CAD8;
+    }
+
+    html.dark .glass-card {
+      background: rgba(14, 31, 47, 0.75);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(135, 167, 208, 0.25);
+      box-shadow: 0 20px 40px -15px rgba(14, 27, 72, 0.7);
+    }
+
+    html.dark .glass-card:hover {
+      border-color: rgba(193, 141, 180, 0.65);
+      box-shadow: 0 25px 50px -12px rgba(193, 141, 180, 0.35), 0 0 25px rgba(135, 167, 208, 0.25);
+    }
+
+    html.dark .glass-nav {
+      background: rgba(14, 27, 72, 0.92);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-bottom: 1px solid rgba(135, 167, 208, 0.28);
+    }
+
+    html.dark .card-title {
+      color: #FFFFFF;
+    }
+    html.dark .card-summary {
+      color: #E2CAD8;
+      opacity: 0.9;
+    }
+    html.dark .content-box {
+      background: rgba(14, 27, 72, 0.75);
+      border-color: rgba(135, 167, 208, 0.25);
+    }
+
+    /* ================= KUNDUZGI REJIM (LIGHT / DAY MODE) ================= */
+    html:not(.dark) body {
+      background-color: #F5F7FC;
+      background-image: 
+        radial-gradient(circle at 10% 10%, rgba(193, 141, 180, 0.32) 0%, transparent 45%),
+        radial-gradient(circle at 90% 20%, rgba(135, 167, 208, 0.38) 0%, transparent 50%),
+        radial-gradient(circle at 50% 80%, rgba(226, 202, 216, 0.40) 0%, transparent 50%),
+        radial-gradient(circle at 85% 85%, rgba(135, 167, 208, 0.30) 0%, transparent 45%);
+      background-attachment: fixed;
+      color: #27425D;
+    }
+
+    html:not(.dark) .glow-orb-1 {
+      background: radial-gradient(circle, rgba(193, 141, 180, 0.4) 0%, rgba(193, 141, 180, 0) 70%);
+    }
+    html:not(.dark) .glow-orb-2 {
+      background: radial-gradient(circle, rgba(135, 167, 208, 0.45) 0%, rgba(135, 167, 208, 0) 70%);
+    }
+
+    html:not(.dark) .glass-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(135, 167, 208, 0.4);
+      box-shadow: 0 15px 35px -10px rgba(14, 27, 72, 0.1), 0 0 1px 1px rgba(255, 255, 255, 0.9) inset;
+    }
+
+    html:not(.dark) .glass-card:hover {
+      border-color: #C18DB4;
+      box-shadow: 0 25px 45px -10px rgba(193, 141, 180, 0.28), 0 0 20px rgba(135, 167, 208, 0.3);
+    }
+
+    html:not(.dark) .glass-nav {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-bottom: 1px solid rgba(135, 167, 208, 0.4);
+    }
+
+    html:not(.dark) .card-title {
+      color: #0E1B48;
+    }
+    html:not(.dark) .card-summary {
+      color: #27425D;
+      opacity: 0.95;
+    }
+    html:not(.dark) .content-box {
+      background: rgba(246, 248, 253, 0.95);
+      border-color: rgba(135, 167, 208, 0.4);
+    }
+
+    /* Animated background glow orbs */
+    .glow-orb-1 {
+      position: fixed;
+      top: -150px;
+      left: -100px;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(193, 141, 180, 0.45) 0%, rgba(193, 141, 180, 0) 70%);
+      filter: blur(80px);
+      z-index: 0;
+      pointer-events: none;
+      animation: aurora 22s infinite alternate;
+    }
+
+    .glow-orb-2 {
+      position: fixed;
+      top: 30%;
+      right: -150px;
+      width: 650px;
+      height: 650px;
+      background: radial-gradient(circle, rgba(135, 167, 208, 0.5) 0%, rgba(135, 167, 208, 0) 70%);
+      filter: blur(90px);
+      z-index: 0;
+      pointer-events: none;
+      animation: aurora 26s infinite alternate-reverse;
+    }
+
+    .badge-gradient {
+      background: linear-gradient(135deg, #C18DB4 0%, #87A7D0 100%);
+      color: #0E1B48;
+      font-weight: 700;
+    }
+
+    .text-gradient {
+      background: linear-gradient(135deg, #0E1B48 0%, #C18DB4 60%, #87A7D0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    html.dark .text-gradient {
+      background: linear-gradient(135deg, #FFFFFF 0%, #E2CAD8 40%, #C18DB4 75%, #87A7D0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Sound wave animation */
+    .sound-bar {
+      display: inline-block;
+      width: 3px;
+      height: 12px;
+      background: #C18DB4;
+      border-radius: 2px;
+      margin: 0 1px;
+      animation: soundWave 1.2s ease-in-out infinite;
+    }
+    .sound-bar:nth-child(2) { animation-delay: 0.2s; height: 16px; }
+    .sound-bar:nth-child(3) { animation-delay: 0.4s; height: 10px; }
+    .sound-bar:nth-child(4) { animation-delay: 0.6s; height: 18px; }
+
+    @keyframes soundWave {
+      0%, 100% { transform: scaleY(0.4); }
+      50% { transform: scaleY(1.2); }
+    }
+
+    /* Line clamp */
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="selection:bg-brand-orchid selection:text-brand-navy relative min-h-screen flex flex-col font-sans transition-colors duration-300">
+
+  <!-- Yorqin fon orbalari (Vivid Aurora Lighting) -->
+  <div class="glow-orb-1"></div>
+  <div class="glow-orb-2"></div>
+
+  <!-- Yuqori axborot paneli (Valyuta, Ob-havo, Sana) -->
+  <div class="relative z-20 bg-brand-navy text-white text-xs py-2 px-4 border-b border-brand-slate/40">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-4">
+        <span class="flex items-center gap-1.5 font-medium">
+          <span>📅</span>
+          <span id="current-date">Seshanba, 24-noyabr, 2026</span>
+        </span>
+        <span class="hidden md:inline-block text-brand-slate">|</span>
+        <span class="hidden md:flex items-center gap-1.5 text-brand-blush">
+          <span>☀️</span>
+          <span>Toshkent: +18°C, Ochiq havo</span>
+        </span>
+      </div>
+
+      <!-- Valyuta kurslari & Rejim almashgich -->
+      <div class="flex items-center gap-4 text-[11px]">
+        <div class="hidden sm:flex items-center gap-1">
+          <span class="font-bold text-brand-sky">USD:</span>
+          <span>12 850 so‘m</span>
+          <span class="text-emerald-400 text-[10px]">▲ +15</span>
+        </div>
+        <div class="hidden sm:flex items-center gap-1">
+          <span class="font-bold text-brand-orchid">EUR:</span>
+          <span>13 920 so‘m</span>
+          <span class="text-emerald-400 text-[10px]">▲ +22</span>
+        </div>
+
+        <!-- Kunduzgi / Tungi rejim tugmasi -->
+        <button onclick="toggleTheme()" id="theme-toggle-btn" class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white transition-all font-semibold border border-white/20 active:scale-95">
+          <span id="theme-icon">🌙</span>
+          <span id="theme-label" class="hidden sm:inline">Tungi rejim</span>
+        </button>
+
+        <!-- Audio to'xtatish paneli (O'qilayotganda paydo bo'ladi) -->
+        <div id="audio-player-bar" class="hidden flex items-center gap-2 px-3 py-0.5 rounded-full bg-brand-orchid/30 border border-brand-orchid text-white animate-pulse-soft">
+          <div class="flex items-center">
+            <span class="sound-bar"></span>
+            <span class="sound-bar"></span>
+            <span class="sound-bar"></span>
+            <span class="sound-bar"></span>
+          </div>
+          <span class="text-[10px] font-bold">Ovozli o‘qilmoqda</span>
+          <button onclick="stopAudioNews()" class="text-rose-400 font-black hover:text-white ml-1">✕</button>
+        </div>
+
+        <button onclick="switchTab('admin')" class="flex items-center gap-1 px-3 py-1 rounded-full bg-brand-orchid text-brand-navy hover:opacity-90 transition-all font-bold shadow-md shadow-brand-orchid/30">
+          <span>⚙️</span>
+          <span>Admin Panel</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bosh Navigatsiya Menyusi -->
+  <header class="sticky top-0 z-40 glass-nav transition-all">
+    <div class="max-w-7xl mx-auto px-4 lg:px-8 py-3.5 flex items-center justify-between gap-4">
+      
+      <!-- Logo & Shior -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('portal')">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-brand-orchid via-brand-sky to-brand-blush p-0.5 shadow-lg shadow-brand-orchid/25 flex items-center justify-center">
+          <div class="w-full h-full bg-brand-navy rounded-[14px] flex items-center justify-center text-lg">
+            📰
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-display font-extrabold text-2xl tracking-tight text-gradient">KUN<span class="text-brand-sky">.XABAR</span></span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-brand-orchid/20 border border-brand-orchid/40 text-brand-orchid dark:text-brand-blush uppercase tracking-wider">AI POWERED</span>
+          </div>
+          <p class="text-[11px] font-medium opacity-80">25+ Kunlik Yangiliklar • AI Xulosa • Ovozli Mutolaa</p>
+        </div>
+      </div>
+
+      <!-- Menyu tugmalari (Desktop) -->
+      <nav class="hidden lg:flex items-center gap-1 p-1.5 rounded-2xl border border-brand-sky/20 bg-brand-navy/10 dark:bg-brand-abyss/80">
+        <button onclick="switchTab('portal')" id="nav-btn-portal" class="nav-item px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-1.5 text-white bg-brand-navy dark:bg-brand-slate shadow">
+          <span>🌐</span>
+          <span>Barcha Yangiliklar</span>
+        </button>
+        <button onclick="filterBookmarks()" id="nav-btn-bookmarks" class="nav-item px-3.5 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-1.5 hover:bg-brand-orchid/10">
+          <span>🔖</span>
+          <span>Saqlanganlar (<span id="bookmark-count-badge">0</span>)</span>
+        </button>
+        <button onclick="switchTab('admin')" id="nav-btn-admin" class="nav-item px-3.5 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-1.5 hover:bg-brand-orchid/10">
+          <span>⚙️</span>
+          <span>Admin Paneli</span>
+        </button>
+        <button onclick="switchTab('stats')" id="nav-btn-stats" class="nav-item px-3.5 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-1.5 hover:bg-brand-sky/10">
+          <span>📊</span>
+          <span>Statistika</span>
+        </button>
+        <button onclick="switchTab('api')" id="nav-btn-api" class="nav-item px-3.5 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-1.5 hover:bg-brand-orchid/10">
+          <span>⚡</span>
+          <span>API Sandbox</span>
+        </button>
+      </nav>
+
+      <!-- Tezkor Qidiruv va Yangilik qo'shish tugmasi -->
+      <div class="flex items-center gap-3">
+        <div class="relative hidden sm:block w-48 md:w-60">
+          <input type="text" id="quick-search" oninput="handleSearch(this.value)" placeholder="Sarlavhalardan qidirish..." 
+            class="w-full bg-white/70 dark:bg-brand-abyss/90 border border-brand-sky/30 rounded-xl px-3.5 py-2 pl-8 text-xs focus:outline-none focus:border-brand-orchid transition-colors">
+          <span class="absolute left-2.5 top-2 text-xs">🔍</span>
+        </div>
+
+        <button onclick="openCreateModal()" class="flex items-center gap-2 px-4 py-2 rounded-xl badge-gradient text-brand-navy font-bold text-xs shadow-lg shadow-brand-orchid/30 hover:opacity-95 active:scale-95 transition-all">
+          <span>➕</span>
+          <span class="hidden sm:inline">Maqola qo‘shish</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Tezkor xabarlar tasmasi (Breaking News Marquee Ticker) -->
+  <div class="relative z-20 bg-brand-navy text-white border-b border-brand-orchid/30 py-2 overflow-hidden flex items-center">
+    <div class="px-4 flex items-center gap-2 bg-gradient-to-r from-brand-orchid to-brand-navy text-brand-navy font-extrabold text-[11px] uppercase tracking-wider py-1 px-3 rounded-r-full z-10 whitespace-nowrap shadow-md">
+      <span>⚡ TEZKOR</span>
+    </div>
+    
+    <div class="overflow-hidden whitespace-nowrap w-full relative">
+      <div id="breaking-ticker" class="inline-block animate-marquee text-xs text-white font-medium">
+        Yuklanmoqda...
+      </div>
+    </div>
+  </div>
+
+  <!-- BOSHQA SAYTLARDAN USTUN JIHATLAR BANNERI (KILLER FEATURES HIGHLIGHT) -->
+  <div class="relative z-10 max-w-7xl mx-auto px-4 lg:px-8 pt-6">
+    <div class="glass-card rounded-2xl p-4 md:p-5 border border-brand-orchid/40 bg-gradient-to-r from-brand-orchid/15 via-brand-sky/15 to-brand-blush/10 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="text-2xl">🚀</span>
+        <div>
+          <h4 class="font-display font-extrabold text-sm md:text-base card-title">
+            Nega bu sayt boshqa yangiliklar saytlaridan ustun?
+          </h4>
+          <p class="text-xs card-summary opacity-90">
+            Oddiy o‘qishdan tashqari: 🤖 <strong>Sun’iy Intellekt 3-qatorda xulosasi</strong>, 🔊 <strong>Ovozli o‘qish (TTS)</strong>, 🛡️ <strong>99% Fakt-Chek tekshiruvi</strong> va 🔖 <strong>Oflayn saqlash</strong> imkoniyatlari mavjud!
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="px-3 py-1 rounded-full text-[10px] font-bold badge-gradient uppercase">5 ta Eksklyuziv Funksiya</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ASOSIY KONTEYNER -->
+  <main class="relative z-10 flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 space-y-10">
+
+    <!-- ==================== 1. ASOSIY PORTAL TABI ==================== -->
+    <section id="tab-portal" class="space-y-10">
+      
+      <!-- HERO MAGAZINE SHOWCASE (Asosiy va Trenddagi yangiliklar) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        
+        <!-- Chap tomondagi Asosiy Katta Yangilik (8 ustun) -->
+        <div id="hero-main-card" class="lg:col-span-8 group relative rounded-3xl overflow-hidden glass-card cursor-pointer min-h-[380px] lg:min-h-[460px] flex flex-col justify-end p-6 md:p-10 border border-brand-sky/30">
+          <img id="hero-main-img" src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80" alt="Main News" 
+            class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/95 via-brand-navy/60 to-transparent"></div>
+
+          <div class="relative z-10 space-y-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="hero-main-category" class="px-3 py-1 rounded-full text-xs font-bold badge-gradient">
+                Texnologiya & AI
+              </span>
+              <span class="flex items-center gap-1 text-xs text-white/90 bg-brand-navy/80 px-2.5 py-1 rounded-full border border-white/20">
+                <span>⏱️</span>
+                <span id="hero-main-time">10:30 bugun</span>
+              </span>
+              <span id="hero-main-breaking" class="hidden px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-500 text-white animate-pulse">
+                ⚡ TEZKOR
+              </span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                🛡️ 99% Fakt-Chek Tasdiqlangan
+              </span>
+            </div>
+
+            <h1 id="hero-main-title" class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white leading-tight hover:text-brand-blush transition-colors line-clamp-2">
+              O‘zbekistonda yangi avlod sun’iy intellekt klasteri va superkompyuter markazi ishga tushirildi
+            </h1>
+
+            <p id="hero-main-summary" class="text-sm md:text-base text-brand-blush/95 line-clamp-2">
+              Toshkent IT Park hududida Markaziy Osiyodagi eng yirik sun’iy intellekt ma’lumotlar markazi rasman faoliyatini boshladi.
+            </p>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/10 text-xs text-brand-sky">
+              <div class="flex items-center gap-2">
+                <div class="w-7 h-7 rounded-full bg-brand-orchid flex items-center justify-center text-brand-navy font-black text-xs">
+                  SA
+                </div>
+                <span id="hero-main-author" class="text-white font-semibold">Sardor Alimov</span>
+              </div>
+
+              <!-- Interaktiv Ovozli o'qish va AI xulosa tugmasi -->
+              <div class="flex items-center gap-3 text-white">
+                <button onclick="event.stopPropagation(); playAudioNews(0)" class="px-3 py-1 rounded-full bg-brand-orchid text-brand-navy font-bold text-xs flex items-center gap-1.5 hover:opacity-95 shadow">
+                  <span>▶</span>
+                  <span>Tinglash</span>
+                </button>
+                <span class="flex items-center gap-1">👁️ <span id="hero-main-views">1.8k</span></span>
+                <span class="flex items-center gap-1">❤️ <span id="hero-main-likes">142</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- O'ng tomondagi 2 ta Trenddagi Yangiliklar (4 ustun) -->
+        <div class="lg:col-span-4 flex flex-col gap-6">
+          
+          <div id="hero-sub-1" class="flex-1 group relative rounded-3xl overflow-hidden glass-card cursor-pointer p-6 flex flex-col justify-end border border-brand-orchid/30 min-h-[210px]">
+            <img id="hero-sub-img-1" src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=800&q=80" alt="Sub 1" 
+              class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-navy via-brand-navy/70 to-transparent"></div>
+            
+            <div class="relative z-10 space-y-2">
+              <span id="hero-sub-cat-1" class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-brand-sky text-brand-navy">Sport olami</span>
+              <h3 id="hero-sub-title-1" class="text-base font-bold text-white leading-snug line-clamp-2">
+                O‘zbekiston milliy terma jamoasi saralashda g‘alaba qozondi
+              </h3>
+              <p id="hero-sub-summary-1" class="text-xs text-brand-blush/80 line-clamp-1">Shiddatli o'yinda 2:0 hisobi qayd etildi.</p>
+            </div>
+          </div>
+
+          <div id="hero-sub-2" class="flex-1 group relative rounded-3xl overflow-hidden glass-card cursor-pointer p-6 flex flex-col justify-end border border-brand-sky/30 min-h-[210px]">
+            <img id="hero-sub-img-2" src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80" alt="Sub 2" 
+              class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-navy via-brand-navy/70 to-transparent"></div>
+            
+            <div class="relative z-10 space-y-2">
+              <span id="hero-sub-cat-2" class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-brand-orchid text-brand-navy">Ilm-fan</span>
+              <h3 id="hero-sub-title-2" class="text-base font-bold text-white leading-snug line-clamp-2">
+                Jeyms Uebb koinotning ilk davriga oid eng yorqin galaktikalarni kashf etdi
+              </h3>
+              <p id="hero-sub-summary-2" class="text-xs text-brand-blush/80 line-clamp-1">Katta Portlashdan keyingi ilk fotosuratlar olindi.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- KATEGORIYALAR VA VAQT BO'YICHA FILTR PANELI -->
+      <div class="space-y-4 pb-3 border-b border-brand-slate/30">
+        <!-- 1. Kategoriyalar filtri -->
+        <div class="flex items-center gap-2 overflow-x-auto py-1 max-w-full no-scrollbar" id="categories-bar">
+          <!-- JS orqali to'ldiriladi -->
+        </div>
+
+        <!-- 2. Vaqt bo'yicha filtr & Saralash & Ko'rinish -->
+        <div class="flex flex-wrap items-center justify-between gap-4 text-xs pt-1">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="opacity-75 font-semibold">O‘qish vaqti:</span>
+            <button onclick="filterTime('all')" id="time-all" class="time-filter px-3 py-1 rounded-full badge-gradient text-brand-navy font-bold">Barchasi</button>
+            <button onclick="filterTime(1)" id="time-1" class="time-filter px-3 py-1 rounded-full glass-card hover:opacity-100">☕ 1 daqiqa (Tezkor)</button>
+            <button onclick="filterTime(3)" id="time-3" class="time-filter px-3 py-1 rounded-full glass-card hover:opacity-100">⏱️ 3 daqiqa</button>
+            <button onclick="filterTime(5)" id="time-5" class="time-filter px-3 py-1 rounded-full glass-card hover:opacity-100">📖 5+ daqiqa (Batafsil)</button>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <span class="opacity-80 hidden sm:inline font-medium">Saralash:</span>
+            <select id="sort-select" onchange="handleSortChange(this.value)" class="glass-card rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:border-brand-orchid">
+              <option value="newest">🕒 Eng so‘nggi xabarlar</option>
+              <option value="views">🔥 Eng ko‘p o‘qilgan</option>
+              <option value="popular">❤️ Eng ko‘p like to‘plagan</option>
+            </select>
+
+            <!-- Grid / List ko'rinish almashtirgich -->
+            <div class="flex items-center gap-1 p-1 rounded-xl glass-card">
+              <button onclick="setViewMode('grid')" id="view-btn-grid" class="p-1.5 rounded-lg bg-brand-orchid text-brand-navy font-bold" title="To'r (Grid) ko'rinishi">
+                <span>🔲</span>
+              </button>
+              <button onclick="setViewMode('list')" id="view-btn-list" class="p-1.5 rounded-lg opacity-60" title="Ro'yxat (List) ko'rinishi">
+                <span>📋</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ASOSIY MAQOLALAR RO'YXATI VA SIDEBAR -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Chap Tomon: Yangiliklar Kartochkalari (8 ustun) -->
+        <div class="lg:col-span-8 space-y-6">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xl font-bold font-display flex items-center gap-2 card-title">
+              <span class="w-2.5 h-6 rounded-full bg-gradient-to-b from-brand-orchid to-brand-sky"></span>
+              <span id="current-category-title">Barcha yangiliklar ro‘yxati</span>
+            </h2>
+            <span id="news-count-badge" class="text-xs font-semibold px-3 py-1 rounded-full badge-gradient">
+              25 ta yangilik
+            </span>
+          </div>
+
+          <!-- Maqolalar Gridi (Dastur yuklanganda to'liq chiqadi!) -->
+          <div id="articles-container" class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <!-- Dinamik generatsiya qilinadi -->
+          </div>
+        </div>
+
+        <!-- O'ng Tomon: Sidebar (Top O'qilganlar & Statistika & So'rovnoma) (4 ustun) -->
+        <div class="lg:col-span-4 space-y-6">
+          
+          <!-- NOYOQ USTUN JIHAT: KUNNING DOLZARB SO'ROVNOMASI (LIVE POLL) -->
+          <div class="glass-card p-6 rounded-3xl border border-brand-orchid/40 space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-brand-slate/30">
+              <h3 class="font-display font-bold text-base flex items-center gap-2 card-title">
+                <span>📊</span>
+                <span>Kun So‘rovnomasi</span>
+              </h3>
+              <span class="text-[10px] uppercase font-bold text-brand-orchid tracking-widest">INTERAKTIV</span>
+            </div>
+
+            <p class="text-xs card-title font-semibold leading-relaxed">
+              «Sun’iy intellekt kelasi 3 yilda qaysi soha mutaxassislari o‘rnini ko‘proq egallaydi?»
+            </p>
+
+            <div class="space-y-2 text-xs" id="poll-container">
+              <button onclick="votePoll(1)" class="w-full text-left p-2.5 rounded-xl content-box hover:border-brand-orchid border border-transparent transition-all flex justify-between items-center">
+                <span>1. Dasturchilar va IT</span>
+                <span class="font-bold text-brand-sky" id="poll-1-pct">45%</span>
+              </button>
+              <div class="w-full bg-brand-slate/20 h-1.5 rounded-full overflow-hidden">
+                <div class="h-full bg-brand-sky rounded-full" style="width: 45%"></div>
+              </div>
+
+              <button onclick="votePoll(2)" class="w-full text-left p-2.5 rounded-xl content-box hover:border-brand-orchid border border-transparent transition-all flex justify-between items-center">
+                <span>2. Moliyachilar & Bank</span>
+                <span class="font-bold text-brand-orchid" id="poll-2-pct">32%</span>
+              </button>
+              <div class="w-full bg-brand-slate/20 h-1.5 rounded-full overflow-hidden">
+                <div class="h-full bg-brand-orchid rounded-full" style="width: 32%"></div>
+              </div>
+
+              <button onclick="votePoll(3)" class="w-full text-left p-2.5 rounded-xl content-box hover:border-brand-orchid border border-transparent transition-all flex justify-between items-center">
+                <span>3. Jurnalist va Tarjimonlar</span>
+                <span class="font-bold text-emerald-400" id="poll-3-pct">23%</span>
+              </button>
+              <div class="w-full bg-brand-slate/20 h-1.5 rounded-full overflow-hidden">
+                <div class="h-full bg-emerald-400 rounded-full" style="width: 23%"></div>
+              </div>
+            </div>
+            <p class="text-[10px] opacity-60 text-center">Jami 1,420 kishi ovoz berdi</p>
+          </div>
+
+          <!-- Eng ko'p o'qilgan xabarlar (Top 6) -->
+          <div class="glass-card p-6 rounded-3xl border border-brand-orchid/30 space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-brand-slate/30">
+              <h3 class="font-display font-bold text-base flex items-center gap-2 card-title">
+                <span>🔥</span>
+                <span>Eng ko‘p o‘qilganlar</span>
+              </h3>
+              <span class="text-[10px] uppercase font-bold text-brand-orchid tracking-widest">TOP-6</span>
+            </div>
+
+            <div id="top-read-container" class="space-y-3">
+              <!-- JS orqali to'ldiriladi -->
+            </div>
+          </div>
+
+          <!-- Valyuta & Iqtisodiy barometr -->
+          <div class="glass-card p-6 rounded-3xl border border-brand-sky/30 space-y-4">
+            <h3 class="font-display font-bold text-base flex items-center gap-2 card-title">
+              <span>📈</span>
+              <span>Moliyaviy ko‘rsatkichlar</span>
+            </h3>
+            <div class="space-y-2.5 text-xs">
+              <div class="flex justify-between items-center p-2.5 rounded-xl content-box">
+                <span class="font-medium">Markaziy Bank kursi:</span>
+                <span class="font-bold card-title">12 850 UZS</span>
+              </div>
+              <div class="flex justify-between items-center p-2.5 rounded-xl content-box">
+                <span class="font-medium">Brent neft narxi:</span>
+                <span class="font-bold text-emerald-500">$78.4 / barrel</span>
+              </div>
+              <div class="flex justify-between items-center p-2.5 rounded-xl content-box">
+                <span class="font-medium">Oltin (1 gramm):</span>
+                <span class="font-bold text-amber-500">1 085 000 UZS</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== 2. ADMIN BOSHQARUV PANELI ==================== -->
+    <section id="tab-admin" class="hidden space-y-8">
+      
+      <!-- Admin Header -->
+      <div class="glass-card p-6 md:p-8 rounded-3xl border border-brand-orchid/40 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold px-3 py-1 rounded-full badge-gradient uppercase">Tizim Administratori</span>
+          <h2 class="text-2xl md:text-3xl font-display font-extrabold card-title mt-2">
+            Yangiliklar Boshqaruv Markazi (CRUD)
+          </h2>
+          <p class="text-sm card-summary mt-1">
+            Yangi maqolalar chop etish, sarlavha va qisqacha matnlarni tahrirlash hamda o‘chirish tizimi.
+          </p>
+        </div>
+
+        <button onclick="openCreateModal()" class="flex items-center gap-2 px-5 py-3 rounded-2xl badge-gradient text-brand-navy font-bold text-sm shadow-xl shadow-brand-orchid/30 hover:opacity-95 active:scale-95 transition-all">
+          <span>➕</span>
+          <span>Yangi yangilik qo‘shish</span>
+        </button>
+      </div>
+
+      <!-- Admin KPI Ko'rsatkichlari -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="glass-card p-5 rounded-2xl border border-brand-sky/30">
+          <div class="flex items-center justify-between text-brand-sky">
+            <span class="text-xs font-semibold">Jami Yangiliklar</span>
+            <span>📄</span>
+          </div>
+          <p id="admin-total-articles" class="text-3xl font-display font-extrabold card-title mt-2">25</p>
+          <span class="text-[11px] text-emerald-500 font-medium">Barcha kategoriyalarda</span>
+        </div>
+
+        <div class="glass-card p-5 rounded-2xl border border-brand-orchid/30">
+          <div class="flex items-center justify-between text-brand-orchid">
+            <span class="text-xs font-semibold">Umumiy Ko‘rishlar</span>
+            <span>👁️</span>
+          </div>
+          <p id="admin-total-views" class="text-3xl font-display font-extrabold card-title mt-2">42,500</p>
+          <span class="text-[11px] opacity-80 font-medium">Foydalanuvchilar oqimi</span>
+        </div>
+
+        <div class="glass-card p-5 rounded-2xl border border-brand-blush/30">
+          <div class="flex items-center justify-between text-rose-500">
+            <span class="text-xs font-semibold">Yoqtirishlar (Likes)</span>
+            <span>❤️</span>
+          </div>
+          <p id="admin-total-likes" class="text-3xl font-display font-extrabold card-title mt-2">3,140</p>
+          <span class="text-[11px] text-rose-400 font-medium">Reaksiyalar soni</span>
+        </div>
+
+        <div class="glass-card p-5 rounded-2xl border border-brand-sky/30">
+          <div class="flex items-center justify-between text-brand-sky">
+            <span class="text-xs font-semibold">Fikrlar (Sharhlar)</span>
+            <span>💬</span>
+          </div>
+          <p id="admin-total-comments" class="text-3xl font-display font-extrabold card-title mt-2">48</p>
+          <span class="text-[11px] text-brand-sky font-medium">Muhokamalar</span>
+        </div>
+      </div>
+
+      <!-- Yangiliklar Jadvali -->
+      <div class="glass-card rounded-3xl border border-brand-sky/20 overflow-hidden">
+        <div class="p-6 border-b border-brand-slate/20 flex flex-wrap items-center justify-between gap-4">
+          <h3 class="font-display font-bold text-lg card-title">Barcha Saqlangan Maqolalar Jadvali</h3>
+          
+          <div class="flex items-center gap-3">
+            <input type="text" id="admin-table-search" oninput="handleAdminSearch(this.value)" placeholder="Jadvaldan qidirish..." 
+              class="glass-card rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:border-brand-orchid">
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-brand-navy/10 dark:bg-brand-navy/80 text-brand-sky uppercase font-bold border-b border-brand-slate/20">
+              <tr>
+                <th class="p-4">ID</th>
+                <th class="p-4">Rasm & Sarlavha</th>
+                <th class="p-4">Kategoriya</th>
+                <th class="p-4">Muallif</th>
+                <th class="p-4">Ko‘rishlar</th>
+                <th class="p-4">Sana</th>
+                <th class="p-4 text-center">Amallar</th>
+              </tr>
+            </thead>
+            <tbody id="admin-table-body" class="divide-y divide-brand-slate/20">
+              <!-- JS orqali to'ldiriladi -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== 3. STATISTIKA TABI ==================== -->
+    <section id="tab-stats" class="hidden space-y-8">
+      <div class="glass-card p-6 md:p-8 rounded-3xl border border-brand-sky/40">
+        <h2 class="text-2xl font-display font-extrabold card-title">Tizim Tahliliy Statistikasi</h2>
+        <p class="text-xs card-summary mt-1">Kategoriyalar bo‘yicha yangiliklar taqsimoti va o‘quvchilar faolligi ko‘rsatkichlari</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Kategoriya taqsimoti -->
+        <div class="glass-card p-6 rounded-3xl border border-brand-orchid/30 space-y-4">
+          <h3 class="font-bold card-title text-base">Kategoriyalar bo‘yicha maqolalar taqsimoti</h3>
+          <div id="stats-category-bars" class="space-y-3">
+            <!-- JS orqali to'ldiriladi -->
+          </div>
+        </div>
+
+        <!-- Tizim arxitekturasi ma'lumotlari -->
+        <div class="glass-card p-6 rounded-3xl border border-brand-sky/30 space-y-4">
+          <h3 class="font-bold card-title text-base">Texnik ko‘rsatkichlar & REST API</h3>
+          <div class="space-y-3 text-xs">
+            <div class="flex justify-between items-center p-3 rounded-xl content-box border border-brand-slate/20">
+              <span>Backend Arxitekturasi:</span>
+              <span class="font-bold text-brand-sky">Python 3 REST API Server (Standard Library)</span>
+            </div>
+            <div class="flex justify-between items-center p-3 rounded-xl content-box border border-brand-slate/20">
+              <span>Ma’lumotlar bazasi:</span>
+              <span class="font-bold text-brand-orchid">SQLite 3 (news.db) Relational Storage</span>
+            </div>
+            <div class="flex justify-between items-center p-3 rounded-xl content-box border border-brand-slate/20">
+              <span>Frontend Rejimlari:</span>
+              <span class="font-bold text-emerald-500">Kunduzgi (Day) & Tungi (Night) Dual Mode</span>
+            </div>
+            <div class="flex justify-between items-center p-3 rounded-xl content-box border border-brand-slate/20">
+              <span>Ustun funksiyalar:</span>
+              <span class="font-bold text-brand-orchid">AI 3-Qator Xulosa + Ovozli Matn (TTS)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. REST API EXPLORER ==================== -->
+    <section id="tab-api" class="hidden space-y-8">
+      <div class="glass-card p-6 md:p-8 rounded-3xl border border-brand-sky/40">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold px-3 py-1 rounded-full badge-gradient uppercase">Dasturchilar vositasi</span>
+            <h2 class="text-2xl md:text-3xl font-display font-extrabold card-title mt-2">
+              RESTful API Sandbox & Explorer
+            </h2>
+            <p class="text-xs card-summary mt-1">
+              Backend server endpointlarini brauzer orqali to‘g‘ridan-to‘g‘ri sinab ko‘ring va JSON natijalarni tekshiring.
+            </p>
+          </div>
+          <span class="px-3 py-1 rounded-xl bg-emerald-500/20 text-emerald-500 border border-emerald-500/40 text-xs font-bold">
+            Status: 200 OK Active
+          </span>
+        </div>
+      </div>
+
+      <!-- Endpointlar ro'yxati va test maydoni -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        <!-- Chap: Endpointlar ro'yxati -->
+        <div class="lg:col-span-5 space-y-3">
+          <div class="glass-card p-4 rounded-2xl cursor-pointer hover:border-brand-sky transition-all" onclick="testEndpoint('GET', '/api/v1/news')">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-500 font-bold text-xs">GET</span>
+              <span class="text-xs font-medium">Barcha yangiliklar</span>
+            </div>
+            <p class="text-xs font-mono mt-1 font-bold">/api/v1/news</p>
+          </div>
+
+          <div class="glass-card p-4 rounded-2xl cursor-pointer hover:border-brand-sky transition-all" onclick="testEndpoint('GET', '/api/v1/categories')">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-500 font-bold text-xs">GET</span>
+              <span class="text-xs font-medium">Kategoriyalar</span>
+            </div>
+            <p class="text-xs font-mono mt-1 font-bold">/api/v1/categories</p>
+          </div>
+
+          <div class="glass-card p-4 rounded-2xl cursor-pointer hover:border-brand-sky transition-all" onclick="testEndpoint('GET', '/api/v1/stats')">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-500 font-bold text-xs">GET</span>
+              <span class="text-xs font-medium">Tizim statistikasi</span>
+            </div>
+            <p class="text-xs font-mono mt-1 font-bold">/api/v1/stats</p>
+          </div>
+
+          <div class="glass-card p-4 rounded-2xl cursor-pointer hover:border-brand-sky transition-all" onclick="testEndpoint('GET', '/api/v1/breaking')">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-500 font-bold text-xs">GET</span>
+              <span class="text-xs font-medium">Tezkor xabarlar</span>
+            </div>
+            <p class="text-xs font-mono mt-1 font-bold">/api/v1/breaking</p>
+          </div>
+        </div>
+
+        <!-- O'ng: Natija inspektori (JSON Tree) -->
+        <div class="lg:col-span-7 glass-card p-6 rounded-3xl border border-brand-sky/30 space-y-4">
+          <div class="flex items-center justify-between pb-3 border-b border-brand-slate/20">
+            <div class="flex items-center gap-2">
+              <span id="api-result-method" class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-500 font-bold text-xs">GET</span>
+              <span id="api-result-url" class="font-mono text-xs card-title">/api/v1/news</span>
+            </div>
+            <span id="api-result-status" class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-500 font-bold text-xs">200 OK</span>
+          </div>
+
+          <pre id="api-result-json" class="p-4 rounded-2xl content-box font-mono text-xs overflow-x-auto max-h-[400px] border border-brand-sky/20">
+JSON javobi yuklanmoqda...
+          </pre>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL: BATAFSIL MAQOLA O'QISH ==================== -->
+  <div id="article-modal" class="fixed inset-0 z-50 hidden bg-brand-navy/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="relative w-full max-w-3xl glass-card rounded-3xl border border-brand-sky/40 overflow-hidden shadow-2xl my-8 max-h-[90vh] flex flex-col">
+      
+      <!-- Modal Yopish tugmasi -->
+      <button onclick="closeArticleModal()" class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-brand-navy/80 hover:bg-brand-orchid text-white flex items-center justify-center transition-all border border-white/20">
+        ✕
+      </button>
+
+      <!-- Modal Kontenti (Scrollable) -->
+      <div class="overflow-y-auto p-6 md:p-8 space-y-6">
+        
+        <!-- Rasmi -->
+        <div class="relative h-64 sm:h-80 rounded-2xl overflow-hidden">
+          <img id="modal-img" src="" alt="Article image" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/95 via-transparent to-transparent"></div>
+          
+          <div class="absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span id="modal-category" class="px-3 py-1 rounded-full text-xs font-bold badge-gradient"></span>
+              <span id="modal-date" class="px-2.5 py-1 rounded-full text-xs bg-brand-navy/80 text-white border border-white/20"></span>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-xs bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-500/30">
+              🛡️ Fakt-Chek: 99% Rasmiy Manba
+            </span>
+          </div>
+        </div>
+
+        <!-- Sarlavha -->
+        <h2 id="modal-title" class="text-2xl sm:text-3xl font-display font-extrabold card-title leading-tight"></h2>
+
+        <!-- NOYOB JIHAT 1: AI 3-QATORDA XULOSA (AI SMART TL;DR) -->
+        <div class="p-5 rounded-2xl bg-brand-orchid/15 border-2 border-brand-orchid/40 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-orchid flex items-center gap-1.5">
+              <span>🤖</span>
+              <span>Sun’iy Intellekt Tezkor Xulosasi (AI TL;DR)</span>
+            </span>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-brand-orchid text-brand-navy font-bold">5 soniyada o‘qing</span>
+          </div>
+          <div id="modal-ai-bullets" class="text-xs space-y-1.5 card-title font-medium">
+            <!-- Dinamik 3 ta punkt -->
+          </div>
+        </div>
+
+        <!-- Qisqacha mazmun (Topic asosiy talabi) -->
+        <div class="p-4 rounded-2xl content-box border-l-4 border-brand-sky text-sm md:text-base italic leading-relaxed">
+          <span class="font-bold card-title not-italic block mb-1">Qisqacha mazmuni:</span>
+          <p id="modal-summary" class="card-summary"></p>
+        </div>
+
+        <!-- Muallif va statistika va Audio pleyer -->
+        <div class="flex flex-wrap items-center justify-between gap-4 py-3 border-y border-brand-slate/20 text-xs text-brand-sky">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-full bg-brand-sky text-brand-navy flex items-center justify-center font-bold">
+              👤
+            </div>
+            <div>
+              <p id="modal-author" class="font-bold card-title"></p>
+              <p class="text-[10px] opacity-70">Muxbir / Muallif</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <!-- Audio o'qish tugmasi -->
+            <button id="modal-tts-btn" onclick="playCurrentModalAudio()" class="px-3.5 py-1.5 rounded-xl bg-brand-orchid text-brand-navy font-bold flex items-center gap-1.5 hover:opacity-95 shadow">
+              <span>🔊</span>
+              <span>Xabarni tinglash</span>
+            </button>
+            <span class="flex items-center gap-1">👁️ <span id="modal-views">0</span></span>
+            <button id="modal-like-btn" onclick="handleLikeCurrentArticle()" class="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-rose-500/20 text-rose-500 hover:bg-rose-500 hover:text-white transition-all font-semibold border border-rose-500/30">
+              <span>❤️</span>
+              <span id="modal-likes">0</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- To'liq matn (Content) -->
+        <div id="modal-content" class="text-sm md:text-base card-summary leading-relaxed space-y-4 whitespace-pre-line"></div>
+
+        <!-- SHARHLAR BO'LIMI -->
+        <div class="pt-6 border-t border-brand-slate/20 space-y-5">
+          <h3 class="font-display font-bold text-lg card-title flex items-center gap-2">
+            <span>💬</span>
+            <span>Fikr va Mulohazalar (<span id="modal-comments-count">0</span>)</span>
+          </h3>
+
+          <!-- Yangi sharh qoldirish formasi -->
+          <form onsubmit="handlePostComment(event)" class="space-y-3 p-4 rounded-2xl content-box border border-brand-sky/20">
+            <input type="text" id="comment-author" placeholder="Ismingiz..." required 
+              class="w-full glass-card rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-brand-orchid">
+            <textarea id="comment-text" rows="2" placeholder="Fikringizni qoldiring..." required 
+              class="w-full glass-card rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-brand-orchid"></textarea>
+            <button type="submit" class="px-4 py-1.5 rounded-xl badge-gradient text-brand-navy font-bold text-xs hover:opacity-90">
+              Sharh yuborish
+            </button>
+          </form>
+
+          <!-- Mavjud sharhlar ro'yxati -->
+          <div id="modal-comments-list" class="space-y-2.5">
+            <!-- JS orqali to'ldiriladi -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: YANGILIK QO'SHISH / TAHRIRLASH (ADMIN) ==================== -->
+  <div id="crud-modal" class="fixed inset-0 z-50 hidden bg-brand-navy/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="relative w-full max-w-2xl glass-card rounded-3xl border border-brand-orchid/50 overflow-hidden shadow-2xl my-8">
+      
+      <div class="p-6 border-b border-brand-slate/20 flex items-center justify-between">
+        <h3 id="crud-modal-title" class="font-display font-bold text-lg card-title">Yangi Maqola Qo‘shish</h3>
+        <button onclick="closeCrudModal()" class="w-8 h-8 rounded-full bg-brand-navy hover:bg-brand-orchid text-white flex items-center justify-center transition-all">
+          ✕
+        </button>
+      </div>
+
+      <form onsubmit="handleSaveArticle(event)" class="p-6 space-y-4">
+        <input type="hidden" id="crud-article-id" value="">
+
+        <!-- Sarlavha -->
+        <div>
+          <label class="block text-xs font-semibold text-brand-sky mb-1">Maqola Sarlavhasi (Title) *</label>
+          <input type="text" id="crud-title" required placeholder="Masalan: O‘zbekistonda yangi texnopark ochildi" 
+            class="w-full glass-card rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-brand-orchid">
+        </div>
+
+        <!-- Qisqacha matn (Summary) - Topic asosiy talabi -->
+        <div>
+          <label class="block text-xs font-semibold text-brand-orchid mb-1">Qisqacha matn (Summary - 1-2 jumla) *</label>
+          <textarea id="crud-summary" rows="2" required placeholder="Maqolaning eng muhim qisqacha mazmuni..." 
+            class="w-full glass-card rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-brand-sky"></textarea>
+        </div>
+
+        <!-- Kategoriya va Muallif -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-brand-sky mb-1">Kategoriya</label>
+            <select id="crud-category" class="w-full glass-card rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-brand-orchid">
+              <option value="texnologiya">Texnologiya & AI</option>
+              <option value="uzbekiston">O‘zbekiston</option>
+              <option value="dunyo">Jahon xabarlari</option>
+              <option value="iqtisodiyot">Iqtisodiyot & Biznes</option>
+              <option value="sport">Sport olami</option>
+              <option value="fan">Ilm-fan & Ekologiya</option>
+              <option value="madaniyat">Madaniyat & San'at</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-brand-sky mb-1">Muallif (Muxbir)</label>
+            <input type="text" id="crud-author" placeholder="Masalan: Sardor Alimov" 
+              class="w-full glass-card rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-brand-orchid">
+          </div>
+        </div>
+
+        <!-- Rasm URL va tezkor suratlar -->
+        <div>
+          <label class="block text-xs font-semibold text-brand-sky mb-1">Rasm URL manzili</label>
+          <input type="url" id="crud-image" placeholder="https://images.unsplash.com/..." 
+            class="w-full glass-card rounded-xl px-3.5 py-2 text-xs focus:outline-none focus:border-brand-orchid">
+          
+          <!-- Tezkor tayyor rasmlar -->
+          <div class="flex items-center gap-2 mt-2 overflow-x-auto text-[11px]">
+            <span class="text-brand-sky">Tayyor rasmlar:</span>
+            <button type="button" onclick="setPresetImg('tech')" class="px-2 py-0.5 rounded bg-brand-slate text-white hover:bg-brand-orchid">AI / Texno</button>
+            <button type="button" onclick="setPresetImg('sport')" class="px-2 py-0.5 rounded bg-brand-slate text-white hover:bg-brand-orchid">Sport</button>
+            <button type="button" onclick="setPresetImg('eco')" class="px-2 py-0.5 rounded bg-brand-slate text-white hover:bg-brand-orchid">Ekologiya</button>
+            <button type="button" onclick="setPresetImg('space')" class="px-2 py-0.5 rounded bg-brand-slate text-white hover:bg-brand-orchid">Koinot</button>
+          </div>
+        </div>
+
+        <!-- Batafsil to'liq matn (Content) -->
+        <div>
+          <label class="block text-xs font-semibold text-brand-sky mb-1">To‘liq Maqola Matni (Content)</label>
+          <textarea id="crud-content" rows="4" placeholder="Maqolaning to'liq matnini kiriting..." 
+            class="w-full glass-card rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-brand-orchid"></textarea>
+        </div>
+
+        <!-- Tezkor xabar switch -->
+        <div class="flex items-center gap-3 p-3 rounded-xl content-box border border-brand-slate/20">
+          <input type="checkbox" id="crud-breaking" class="w-4 h-4 rounded text-brand-orchid focus:ring-brand-orchid">
+          <label for="crud-breaking" class="text-xs font-medium cursor-pointer card-title">
+            ⚡ Ushbu maqola <span class="text-rose-500 font-bold">Tezkor Xabar</span> sifatida tasmada ko‘rsatilsin
+          </label>
+        </div>
+
+        <!-- Saqlash tugmasi -->
+        <div class="flex justify-end gap-3 pt-4 border-t border-brand-slate/20">
+          <button type="button" onclick="closeCrudModal()" class="px-4 py-2 rounded-xl text-xs font-semibold hover:bg-black/5">
+            Bekor qilish
+          </button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl badge-gradient text-brand-navy font-bold text-xs hover:opacity-95 shadow-lg shadow-brand-orchid/30">
+            Saqlash
+          </button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- TOAST BILDIRISHNOMA -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 glass-card px-5 py-3 rounded-2xl border border-brand-orchid flex items-center gap-3 shadow-2xl">
+    <div id="toast-icon" class="w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-500 flex items-center justify-center font-bold">
+      ✓
+    </div>
+    <span id="toast-msg" class="text-xs font-semibold card-title">Xabar matni</span>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="relative z-20 mt-16 bg-brand-navy text-white text-xs py-10 px-4 border-t border-brand-slate/40">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+      
+      <!-- Logo va haqida -->
+      <div class="space-y-3">
+        <div class="flex items-center gap-2">
+          <span class="font-display font-extrabold text-xl tracking-tight text-white">KUN<span class="text-brand-sky">.XABAR</span></span>
+          <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-brand-orchid/30 text-brand-blush">AI EDITION</span>
+        </div>
+        <p class="text-[11px] text-white/70 leading-relaxed">
+          Kunlik yangiliklar sarlavhalari va qisqacha matnlarini intellektual saqlovchi va taqsimlovchi zamonaviy veb-platforma.
+        </p>
+      </div>
+
+      <!-- Tezkor havolalar -->
+      <div class="space-y-2">
+        <h4 class="font-bold uppercase text-[11px] tracking-wider text-brand-sky">Bo‘limlar</h4>
+        <ul class="space-y-1.5 text-[11px] text-white/80">
+          <li><a href="#" onclick="switchTab('portal'); filterCategory('texnologiya');" class="hover:text-brand-orchid">Texnologiya & AI</a></li>
+          <li><a href="#" onclick="switchTab('portal'); filterCategory('uzbekiston');" class="hover:text-brand-orchid">O‘zbekiston xabarlari</a></li>
+          <li><a href="#" onclick="switchTab('portal'); filterCategory('sport');" class="hover:text-brand-orchid">Sport olami</a></li>
+          <li><a href="#" onclick="switchTab('portal'); filterCategory('iqtisodiyot');" class="hover:text-brand-orchid">Iqtisodiyot & Moliya</a></li>
+        </ul>
+      </div>
+
+      <!-- Tizim imkoniyatlari -->
+      <div class="space-y-2">
+        <h4 class="font-bold uppercase text-[11px] tracking-wider text-brand-sky">Noyob Ustunliklar</h4>
+        <ul class="space-y-1.5 text-[11px] text-white/80">
+          <li>• 🤖 AI 3-Qator Tezkor Xulosa (TL;DR)</li>
+          <li>• 🔊 Ovozli Matn O‘qish (TTS Reader)</li>
+          <li>• 🛡️ 99% Fakt-Chek Tasdiqlangan Manba</li>
+          <li>• ☀️ Kunduzgi & 🌙 Tungi rejimlar</li>
+          <li>• 🔖 Oflayn Saqlab qo‘yish (Bookmarks)</li>
+        </ul>
+      </div>
+
+      <!-- Bog'lanish -->
+      <div class="space-y-2">
+        <h4 class="font-bold uppercase text-[11px] tracking-wider text-brand-sky">Mualliflik</h4>
+        <p class="text-[11px] text-white/70">«Veb dasturlash» fani bo‘yicha maxsus ishlab chiqilgan amaliy loyiha.</p>
+        <div class="pt-1 flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+          <span class="text-[11px] text-emerald-400 font-semibold">Tizim 100% Onlayn</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="max-w-7xl mx-auto pt-6 border-t border-brand-slate/40 flex flex-wrap justify-between items-center gap-3 text-[11px] text-white/60">
+      <span>© 2026 KUN.XABAR Tizimi. Barcha huquqlar himoyalangan.</span>
+      <span>Palitra: #0E1B48 • #C18DB4 • #E2CAD8 • #87A7D0 • #27425D • #0E1F2F</span>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT VA O'RNATILGAN 25 TA YANGILIK ==================== -->
+  <script>
+    // 25 TA O'RNATILGAN MAQOLA (INTERNET BO'LMASA HAM 100% KAFOLATLANGAN KO'RINADI!)
+    const EMBEDDED_ARTICLES = [
+      {
+        id: 1,
+        title: "O‘zbekistonda yangi avlod sun’iy intellekt klasteri va superkompyuter markazi ishga tushirildi",
+        summary: "Toshkent IT Park hududida Markaziy Osiyodagi eng yirik sun’iy intellekt ma’lumotlar markazi rasman faoliyatini boshladi. Markaz sekundiga 10 petaflops hisoblash quvvatiga ega.",
+        content: "Bugun Toshkent shahrida Raqamli texnologiyalar vazirligi va xalqaro texnologik gigantlar hamkorligida tashkil etilgan eng zamonaviy Sun’iy Intellekt va Katta Ma’lumotlar Klasteri o‘z faoliyatini boshladi.\n\nUshbu loyiha «Raqamli O‘zbekiston – 2030» strategiyasining asosiy bosqichlaridan biri bo‘lib, davlat boshqaruvi, tibbiyot, transport va ta’lim sohalarida neyron tarmoqlar asosidagi yechimlarni joriy etishga xizmat qiladi.\n\nMarkaz doirasida 500 dan ortiq yosh mahalliy dasturchi va muhandislar uchun yuqori daromadli ish o‘rinlari yaratilgan.",
+        category_slug: "texnologiya",
+        category_name: "Texnologiya & AI",
+        image_url: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80",
+        author: "Sardor Alimov",
+        views_count: 1850,
+        likes_count: 142,
+        is_breaking: 1,
+        read_time: 3,
+        created_at: "2026-11-24 10:30:00"
+      },
+      {
+        id: 2,
+        title: "O‘zbekiston milliy terma jamoasi saralash bosqichida muhim g‘alabani qo‘lga kiritdi",
+        summary: "Toshkentdagi «Bunyodkor» stadionida bo‘lib o‘tgan shiddatli uchrashuvda O‘zbekiston milliy terma jamoasi raqibini 2:0 hisobida mag‘lubiyatga uchratib, guruhda yaqqol peshqadamga aylandi.",
+        content: "Jahon chempionati saralash bosqichi doirasidagi uchrashuvda hamyurtlarimiz ajoyib taktik o‘yin va jismoniy tayyorgarlik namoyish etishdi. Stadionga tashrif buyurgan 34 mingdan ziyod muxlislar jamoamizni tinimsiz qo‘llab-quvvatladilar.",
+        category_slug: "sport",
+        category_name: "Sport olami",
+        image_url: "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1200&q=80",
+        author: "Jasur Rahimov",
+        views_count: 3180,
+        likes_count: 245,
+        is_breaking: 1,
+        read_time: 3,
+        created_at: "2026-11-24 12:15:00"
+      },
+      {
+        id: 3,
+        title: "Koinot sirlari: Jeyms Uebb teleskopi koinotning ilk davriga oid eng yorqin galaktikalarni kashf etdi",
+        summary: "Astronomlar Katta Portlashdan atigi 350 million yil keyin vujudga kelgan, massasi kutilganidan 10 barobar katta bo‘lgan noyob galaktikalarni ro‘yxatga oldilar.",
+        content: "NASA va Yevropa koinot agentligi hamkorligidagi Jeyms Uebb kosmik teleskopi yordamida olingan chuqur infraqizil spektr tahlillari zamonaviy kosmologik modellarni qayta ko‘rib chiqishga undamoqda.",
+        category_slug: "fan",
+        category_name: "Ilm-fan & Ekologiya",
+        image_url: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80",
+        author: "Olimjon Qodirov",
+        views_count: 3650,
+        likes_count: 289,
+        is_breaking: 1,
+        read_time: 5,
+        created_at: "2026-11-24 11:00:00"
+      },
+      {
+        id: 4,
+        title: "Yashil energetika: Samarqand va Navoiyda quvvati 1000 MVt bo‘lgan ulkan quyosh stansiyalari ishga tushdi",
+        summary: "Yangi energiya majmualari yiliga 2.5 milliard kilovatt-soat toza elektr energiyasi ishlab chiqaradi va 1.2 million xonadonni uzluksiz energiya bilan ta’minlaydi.",
+        content: "Loyiha zamonaviy ikki tomonlama quyosh panellari bilan jihozlangan bo'lib, yiliga 1 milliard kub metr tabiiy gaz tejalishini ta'minlaydi va atmosferaga karbonat angidrid chiqishini kamaytiradi.",
+        category_slug: "uzbekiston",
+        category_name: "O‘zbekiston",
+        image_url: "https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=1200&q=80",
+        author: "Dilnoza Karimova",
+        views_count: 1890,
+        likes_count: 97,
+        is_breaking: 0,
+        read_time: 3,
+        created_at: "2026-11-24 09:00:00"
+      },
+      {
+        id: 5,
+        title: "Gumanoid robotlar: Sanoat konveyerlarida inson mehnatini yengillatuvchi yangi avlod robotlari",
+        summary: "Yetakchi robototexnika korxonalari avtomobil yig'ish va og'ir logistika jarayonlarini 95% aniqlik bilan bajaruvchi avtonom sun'iy intellektli robotlarni taqdim etdi.",
+        content: "Yangi avlod robotlari taktil sensorlar, 3D ko'rish kameralari va ilg'or harakat algoritmlari bilan jihozlangan. Ular odamlar bilan yonma-yon xavfsiz ishlash qobiliyatiga ega.",
+        category_slug: "texnologiya",
+        category_name: "Texnologiya & AI",
+        image_url: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1200&q=80",
+        author: "Azizbek Nurmatov",
+        views_count: 1240,
+        likes_count: 88,
+        is_breaking: 0,
+        read_time: 3,
+        created_at: "2026-11-24 11:15:00"
+      },
+      {
+        id: 6,
+        title: "Toshkent shahrida yangi yerosti va yerusti tezyurar jamoat transporti liniyalari ochildi",
+        summary: "Poytaxtning Sergeli, Yangihayot va Yunusobod tumanlarini bog'lovchi yangi yo'nalishlar kuniga 300 ming yo'lovchiga xizmat ko'rsatib, shahar tirbandligini 35% ga qisqartiradi.",
+        content: "Barcha yangi transport vositalari konditsionerlar, USB portlar va nogironligi bo'lgan shaxslar uchun maxsus panduslar bilan to'liq jihozlangan.",
+        category_slug: "uzbekiston",
+        category_name: "O‘zbekiston",
+        image_url: "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1200&q=80",
+        author: "Nodirbek Yusupov",
+        views_count: 2410,
+        likes_count: 175,
+        is_breaking: 1,
+        read_time: 3,
+        created_at: "2026-11-24 09:45:00"
+      },
+      {
+        id: 7,
+        title: "Shaxmat olamida sensatsiya: O‘zbekistonlik yosh grossmeyster superturnir g‘olibi bo‘ldi",
+        summary: "Wijk aan Zee an’anaviy superturnirida hamyurtimiz jahonning eng kuchli 10 nafar shaxmatchisini ortda qoldirib, bosh sovrinni boshi uzra baland ko‘tardi.",
+        content: "13 tur davom etgan murosasiz aqliy bahslarda grossmeysterimiz 9.5 ochko jamg‘ardi va birorta ham partiyada mag‘lubiyatga uchramadi.",
+        category_slug: "sport",
+        category_name: "Sport olami",
+        image_url: "https://images.unsplash.com/photo-1529699211952-734e80c4d42b?auto=format&fit=crop&w=1200&q=80",
+        author: "Anvar Jo‘rayev",
+        views_count: 2560,
+        likes_count: 198,
+        is_breaking: 0,
+        read_time: 3,
+        created_at: "2026-11-24 13:00:00"
+      },
+      {
+        id: 8,
+        title: "Fintech yangiligi: Markaziy Osiyo bo'ylab bir zumda bepul pul o'tkazish milliy platformasi yaratildi",
+        summary: "Banklararo yangi kliring tizimi QR-kod orqali bir necha soniyada 0% komissiya bilan xalqaro pul jo'natmalarini amalga oshirish imkonini taqdim etdi.",
+        content: "Ushbu xizmat mahalliy tadbirkorlar va aholi uchun to'lov xarajatlarini yiliga yuzlab million dollarga qisqartiradi hamda elektron tijorat aylanmasini keskin oshiradi.",
+        category_slug: "iqtisodiyot",
+        category_name: "Iqtisodiyot & Biznes",
+        image_url: "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=1200&q=80",
+        author: "Zohid Ergashev",
+        views_count: 1870,
+        likes_count: 129,
+        is_breaking: 1,
+        read_time: 3,
+        created_at: "2026-11-24 10:15:00"
+      },
+      {
+        id: 9,
+        title: "Mars missiyasi: Rover qizil sayyora tubida qadimiy suv havzasi va organik birikmalar izlarini topdi",
+        summary: "Qoya jinslarini burg'ilash natijasida olingan namunalarda 3.5 milliard yil oldin mavjud bo'lgan ko'l cho'kindilari va murakkab uglerod zanjirlari aniqlandi.",
+        content: "Olimlar ushbu namunalar kelgusi kosmik kema orqali Yerga olib kelinishi va to'liq laboratoriya tekshiruvidan o'tkazilishini ma'lum qilishdi.",
+        category_slug: "fan",
+        category_name: "Ilm-fan & Ekologiya",
+        image_url: "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=1200&q=80",
+        author: "Temur Sobirov",
+        views_count: 2840,
+        likes_count: 215,
+        is_breaking: 0,
+        read_time: 5,
+        created_at: "2026-11-23 20:30:00"
+      },
+      {
+        id: 10,
+        title: "Samarqandda Butunjahon Turizm Forumi: 120 dan ortiq davlat delegatlari tashrif buyurdi",
+        summary: "Registon maydonida o'tkazilgan tantanali ochilish marosimida Ipak yo'li merosini raqamlashtirish va yangi transkontinental sayyohlik marshrutlari taqdim etildi.",
+        content: "Xalqaro forum doirasida O'zbekiston turizm salohiyatini oshirish bo'yicha 1.5 milliard dollarlik yangi mehmonxona va kurort loyihalari bo'yicha shartnomalar imzolandi.",
+        category_slug: "uzbekiston",
+        category_name: "O‘zbekiston",
+        image_url: "https://images.unsplash.com/photo-1569154941061-e231b4725ef1?auto=format&fit=crop&w=1200&q=80",
+        author: "Shahnoza Alimova",
+        views_count: 1980,
+        likes_count: 134,
+        is_breaking: 0,
+        read_time: 3,
+        created_at: "2026-11-24 08:10:00"
+      },
+      {
+        id: 11,
+        title: "Oltin narxi jahon birjalarida yangi cho‘qqiga chiqdi: Troy unsiyasi 2750 dollardan oshdi",
+        summary: "Global noaniqliklar va markaziy banklarning oltin zaxiralarini ko'paytirish siyosati qimmatbaho metallarga bo'lgan talabni rekord darajaga ko'tardi.",
+        content: "O'zbekiston Markaziy bankining sof xalqaro oltin-valyuta zaxiralari hajmi yangi rekord darajaga yetib, milliy moliyaviy barqarorlikni mustahkamladi.",
+        category_slug: "iqtisodiyot",
+        category_name: "Iqtisodiyot & Biznes",
+        image_url: "https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&w=1200&q=80",
+        author: "Madina Rasulova",
+        views_count: 2100,
+        likes_count: 146,
+        is_breaking: 0,
+        read_time: 3,
+        created_at: "2026-11-23 19:50:00"
+      },
+      {
+        id: 12,
+        title: "Boks bo‘yicha Jahon Chempionati: O‘zbekiston charm qo‘lqop ustalari 5 ta oltin medalni qo‘lga kiritishdi",
+        summary: "Braziliyada o'tkazilgan musobaqada milliy terma jamoamiz umumjamoa hisobida birinchi o'rinni egallab, jahon yetakchiligini yana bir bor tasdiqladi.",
+        content: "Final janglarida vakillarimiz taktika va chidamlilik bobida raqiblariga hech qanday imkoniyat qoldirishmadi. Ayniqsa, og'ir vazndagi nokaut butun zalni lol qoldirdi.",
+        category_slug: "sport",
+        category_name: "Sport olami",
+        image_url: "https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?auto=format&fit=crop&w=1200&q=80",
+        author: "Rustam Qosimov",
+        views_count: 2290,
+        likes_count: 182,
+        is_breaking: 0,
+        read_time: 3,
+        created_at: "2026-11-23 21:00:00"
+      },
+      {
+        id: 13,
+        title: "Jahon moliya bozorlarida raqamli aktivlar va texnologik kompaniyalar aksiyalari keskin o‘sdi",
+        summary: "Global investorlarning inflyatsiya sekinlashishi haqidagi umidlari fonida NASDAQ indeksi yangi tarixiy rekordni o‘rnatdi.",
+        content: "Yarimo‘tkazgichlar ishlab chiqaruvchi va sun’iy intellekt chiplari yaratuvchi kompaniyalar kapitallashuvi 8 foizdan ziyod o‘sdi.",
+        category_slug: "iqtisodiyot",
+        category_name: "Iqtisodiyot & Biznes",
+        image_url: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1200&q=80",
+        author: "Bekzod Fayziyev",
+        views_count: 1420,
+        likes_count: 94,
+        is_breaking: 0,
+        read_time: 3,
+        created_at: "2026-11-24 08:30:00"
+      },
+      {
+        id: 14,
+        title: "«Afrosiyob» tezyurar poyezdlari tarmog‘i Xiva va Nukus shaharlarigacha uzaytirilmoqda",
+        summary: "Buxoro – Miskin – Xiva temir yo'lining elektrlashtirilishi to'liq yakunlanib, Toshkentdan Xivagacha bo'lgan safar vaqti 6 soatgacha qisqaradi.",
+        content: "Yangi tezyurar qatnovlar orqali mahalliy va xorijiy sayyohlar uchun qadimiy Xiva shahriga qulay va tez yetib borish imkoniyati yaratildi.",
+        category_slug: "uzbekiston",
+        category_name: "O‘zbekiston",
+        image_url: "https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=1200&q=80",
+        author: "Otabek Hamroyev",
+        views_count: 1750,
+        likes_count: 120,
+        is_breaking: 0,
+        read_time: 3,
+        created_at: "2026-11-23 15:30:00"
+      },
+      {
+        id: 15,
+        title: "BMT Bosh Assambleyasi sun'iy intellektdan tinch maqsadlarda foydalanish rezolyutsiyasini qabul qildi",
+        summary: "193 ta davlat bir ovozdan AI texnologiyalarini inson huquqlari va kiberxavfsizlik me'yorlariga mos kelishini ta'minlashga kelishib oldilar.",
+        content: "Rezolyutsiya rivojlanayotgan davlatlarga texnologik transfer va ilmiy resurslarni teng taqsimlash majburiyatini yuklaydi.",
+        category_slug: "dunyo",
+        category_name: "Jahon xabarlari",
+        image_url: "https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=1200&q=80",
+        author: "Elyor Vohidov",
+        views_count: 1670,
+        likes_count: 98,
+        is_breaking: 0,
+        read_time: 3,
+        created_at: "2026-11-24 07:20:00"
+      },
+      {
+        id: 16,
+        title: "Kiberxavfsizlikda yangi bosqich: Kvant shifrlash protokollari bank tizimlarida sinovdan o‘tkazildi",
+        summary: "Kvant kompyuterlari tahdidlariga chidamli bo‘lgan post-kvant kriptografik algoritmlari milliy to‘lov tizimiga muvaffaqiyatli integratsiya qilindi.",
+        content: "Ushbu tizim hatto kelajakdagi kvant superkompyuterlari tomonidan ham parolini buzish imkonsiz bo‘lgan matematik panjaralar nazariyasiga asoslangan.",
+        category_slug: "texnologiya",
+        category_name: "Texnologiya & AI",
+        image_url: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80",
+        author: "Malika To‘xtayeva",
+        views_count: 980,
+        likes_count: 65,
+        is_breaking: 0,
+        read_time: 1,
+        created_at: "2026-11-24 06:30:00"
+      },
+      {
+        id: 17,
+        title: "Ipak Yo‘li xalqaro kinofestivali: 40 dan ortiq davlatning eng yaxshi filmlari namoyish etilmoqda",
+        summary: "Toshkent, Buxoro va Xiva kinoteatrlarida o'tkazilayotgan nufuzli festivalda jahonga mashhur aktyor va rejissyorlar mahorat darslari o'tishmoqda.",
+        content: "G'olib filmlar xalqaro hakamlar hay'ati tomonidan «Oltin Humo» statuetkasi va qimmatbaho mukofotlar bilan taqdirlanadi.",
+        category_slug: "madaniyat",
+        category_name: "Madaniyat & San'at",
+        image_url: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1200&q=80",
+        author: "Jamshid Tolipov",
+        views_count: 1790,
+        likes_count: 138,
+        is_breaking: 0,
+        read_time: 3,
+        created_at: "2026-11-23 19:10:00"
+      },
+      {
+        id: 18,
+        title: "Alisher Navoiy nomidagi Katta Teatrda xalqaro opera va balet festivali boshlandi",
+        summary: "Italiya, Fransiya va Avstriyaning mashhur dirijyorlari hamda solistlari ishtirokida jahon mumtoz asarlari sahnada yangramoqda.",
+        content: "Premyera spektaklida milliy va Yevropa musiqiy an'analari uyg'unlashgan noyob sahna asari tomoshabinlar olqishiga sazovor bo'ldi.",
+        category_slug: "madaniyat",
+        category_name: "Madaniyat & San'at",
+        image_url: "https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?auto=format&fit=crop&w=1200&q=80",
+        author: "Gavhar Shukurova",
+        views_count: 1460,
+        likes_count: 115,
+        is_breaking: 0,
+        read_time: 3,
+        created_at: "2026-11-24 09:30:00"
+      },
+      {
+        id: 19,
+        title: "Okean tubi tadqiqotlari: 8000 metr chuqurlikda yashaydigan 50 dan ortiq yangi jonzotlar kashf qilindi",
+        summary: "Chuqur suv osti batiskaflari yordamida Mariana botig'i yaqinida fotosintezga muhtoj bo'lmagan ajoyib mavjudotlar videoga olindi.",
+        content: "Tadqiqot dengiz biologiyasi va dorishunoslik sohasida yangi antibiotiklar yaratish uchun noyob molekulalarni berishi kutilmoqda.",
+        category_slug: "fan",
+        category_name: "Ilm-fan & Ekologiya",
+        image_url: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1200&q=80",
+        author: "Gulnoza Saidova",
+        views_count: 1910,
+        likes_count: 143,
+        is_breaking: 0,
+        read_time: 3,
+        created_at: "2026-11-23 12:45:00"
+      },
+      {
+        id: 20,
+        title: "Global iqlim sammiti: 80 ta davlat metan chiqindilarini 50% ga qisqartirish majburiyatini oldi",
+        summary: "Parij iqlim kelishuvi doirasida toza texnologiyalarga o'tish uchun maxsus 100 milliard dollarlik xalqaro investitsiya jamg'armasi tuzildi.",
+        content: "Sammitda qayta tiklanuvchi energiya va o'rmonlarni saqlash loyihalariga ustuvorlik berilishi qayd etildi.",
+        category_slug: "dunyo",
+        category_name: "Jahon xabarlari",
+        image_url: "https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=1200&q=80",
+        author: "Nigora Mansurova",
+        views_count: 1320,
+        likes_count: 81,
+        is_breaking: 0,
+        read_time: 3,
+        created_at: "2026-11-23 17:15:00"
+      },
+      {
+        id: 21,
+        title: "Flagman smartfonlar: 2 nanometrli protsessorlar va 3 kunlik batareya quvvati taqdim etildi",
+        summary: "Yangi protsessorlar energiya sarfini 45% kamaytirgan holda sun'iy intellekt vazifalarini to'g'ridan-to'g'ri qurilmada bajaradi.",
+        content: "Yangi kremniy-uglerodli akkumulyator texnologiyasi 15 daqiqada 100% zaryadlash imkonini yaratdi.",
+        category_slug: "texnologiya",
+        category_name: "Texnologiya & AI",
+        image_url: "https://images.unsplash.com/photo-1511707171634-5f897ff02560?auto=format&fit=crop&w=1200&q=80",
+        author: "Bobur Shokirov",
+        views_count: 1560,
+        likes_count: 112,
+        is_breaking: 0,
+        read_time: 1,
+        created_at: "2026-11-23 18:20:00"
+      },
+      {
+        id: 22,
+        title: "Gibrid va elektr transport vositalari ishlab chiqarish klasteri qurilishi boshlandi",
+        summary: "Zavod to‘liq quvvatga chiqqach, yiliga 150 ming dona elektromobil ishlab chiqaradi va mahalliylashtirish darajasi 60 foizga yetkaziladi.",
+        content: "Yangi sanoat majmuasi avtomatlashtirilgan robot payvandlash liniyalari va batareya yig‘ish sexini o‘z ichiga oladi.",
+        category_slug: "uzbekiston",
+        category_name: "O‘zbekiston",
+        image_url: "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80",
+        author: "Farrux Usmonov",
+        views_count: 2140,
+        likes_count: 168,
+        is_breaking: 1,
+        read_time: 3,
+        created_at: "2026-11-24 07:45:00"
+      },
+      {
+        id: 23,
+        title: "Aviatsiyada yangi bosqich: Toshkentdan Tokio va Nyu-Yorkka to'g'ridan-to'g'ri yangi reyslar ochildi",
+        summary: "Yangi avlod Boeing 787 Dreamliner samolyotlari yo'lovchilarga maksimal qulaylik va eng tezkor parvoz xizmatini taqdim etmoqda.",
+        content: "Xalqaro aviatashuvlar ko'lamining kengayishi O'zbekistonning mintaqaviy aviahab sifatidagi mavqeini yanada mustahkamlaydi.",
+        category_slug: "uzbekiston",
+        category_name: "O‘zbekiston",
+        image_url: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1200&q=80",
+        author: "Dildora Karomatova",
+        views_count: 1890,
+        likes_count: 144,
+        is_breaking: 0,
+        read_time: 3,
+        created_at: "2026-11-23 13:40:00"
+      },
+      {
+        id: 24,
+        title: "Yoshlar Olimpiadasi: Yengil atletika bo'yicha yangi milliy rekordlar qayd etildi",
+        summary: "Poytaxtimizda o'tkazilgan musobaqada yosh sportchilar 100 metrga yugurish va uzunlikka sakrashda yangi natijalarni ko'rsatdilar.",
+        content: "Xalqaro toifadagi hakamlar yosh atletlarimizning tayyorgarligini yuqori baholashdi.",
+        category_slug: "sport",
+        category_name: "Sport olami",
+        image_url: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1200&q=80",
+        author: "Kamola Ziyoyeva",
+        views_count: 1150,
+        likes_count: 76,
+        is_breaking: 0,
+        read_time: 1,
+        created_at: "2026-11-23 16:40:00"
+      },
+      {
+        id: 25,
+        title: "Transkaspiy transport yo'nalishida yuk tashish hajmi 2 baravarga oshdi",
+        summary: "Yangi multimodal temir yo'l zanjiri Xitoydan Yevropaga tovarlarni yetkazib berish vaqtini 12 kunga qisqartirdi.",
+        content: "Yagona tarif va elektron bojxona deklaratsiyasi amaliyotga to'liq tatbiq etildi.",
+        category_slug: "iqtisodiyot",
+        category_name: "Iqtisodiyot & Biznes",
+        image_url: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80",
+        author: "Ulug'bek Sayidov",
+        views_count: 1380,
+        likes_count: 83,
+        is_breaking: 0,
+        read_time: 3,
+        created_at: "2026-11-23 14:10:00"
+      }
+    ];
+
+    const DEFAULT_CATEGORIES = [
+      { name: "Texnologiya & AI", slug: "texnologiya", count: 4 },
+      { name: "O‘zbekiston", slug: "uzbekiston", count: 6 },
+      { name: "Sport olami", slug: "sport", count: 4 },
+      { name: "Iqtisodiyot & Biznes", slug: "iqtisodiyot", count: 4 },
+      { name: "Ilm-fan & Ekologiya", slug: "fan", count: 3 },
+      { name: "Jahon xabarlari", slug: "dunyo", count: 2 },
+      { name: "Madaniyat & San'at", slug: "madaniyat", count: 2 }
+    ];
+
+    // Global holat
+    let allNews = [...EMBEDDED_ARTICLES]; // DARHOL 25 TA YANGILIK BILAN ISHGA TUSHADI!
+    let currentCategory = 'all';
+    let currentSort = 'newest';
+    let currentSearch = '';
+    let currentTimeFilter = 'all';
+    let currentViewMode = 'grid'; // 'grid' yoki 'list'
+    let currentArticle = null;
+    let savedBookmarks = JSON.parse(localStorage.getItem('kun_xabar_bookmarks') || '[]');
+    let currentSpeechUtterance = null;
+
+    // SAHIFA YUKLANGANDA
+    document.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      updateBookmarkCount();
+      renderCategoriesBar(DEFAULT_CATEGORIES);
+      renderArticles();
+      renderHeroShowcase();
+      renderTopRead();
+      renderAdminTable();
+      renderBreakingTicker();
+      
+      // Ikonkalarni xavfsiz ishga tushirish (Offline bo'lsa ham xato bermaydi)
+      try {
+        if (window.lucide && typeof lucide.createIcons === 'function') {
+          lucide.createIcons();
+        }
+      } catch (e) {
+        console.log('Lucide fallback');
+      }
+
+      // Server bilan sinxronlash (Agar server ishlayotgan bo'lsa yangi maqolalarni oladi)
+      syncWithServer();
+    });
+
+    // 0. KUNDUZGI VA TUNGI REJIM (DAY / NIGHT THEME SWITCHER)
+    function initTheme() {
+      const savedTheme = localStorage.getItem('kun_xabar_theme') || 'dark';
+      if (savedTheme === 'light') {
+        document.documentElement.classList.remove('dark');
+        document.getElementById('theme-icon').innerText = '☀️';
+        document.getElementById('theme-label').innerText = 'Kunduzgi';
+      } else {
+        document.documentElement.classList.add('dark');
+        document.getElementById('theme-icon').innerText = '🌙';
+        document.getElementById('theme-label').innerText = 'Tungi';
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      if (isDark) {
+        localStorage.setItem('kun_xabar_theme', 'dark');
+        document.getElementById('theme-icon').innerText = '🌙';
+        document.getElementById('theme-label').innerText = 'Tungi';
+        showToast('Tungi rejim yoqildi 🌙');
+      } else {
+        localStorage.setItem('kun_xabar_theme', 'light');
+        document.getElementById('theme-icon').innerText = '☀️';
+        document.getElementById('theme-label').innerText = 'Kunduzgi';
+        showToast('Kunduzgi rejim yoqildi ☀️');
+      }
+    }
+
+    // 1. Server bilan sinxronlash (Background Fetch)
+    async function syncWithServer() {
+      try {
+        const res = await fetch('/api/v1/news?limit=100');
+        if (res.ok) {
+          const data = await res.json();
+          if (data.success && data.news && data.news.length > 0) {
+            allNews = data.news;
+            renderArticles();
+            renderHeroShowcase();
+            renderTopRead();
+            renderAdminTable();
+          }
+        }
+      } catch (err) {
+        // Server ishlamayotgan bo'lsa ham o'rnatilgan 25 ta yangilik ko'rinaveradi!
+        console.log('Offline / Embedded data rejimida ishlamoqda');
+      }
+    }
+
+    // 2. Kategoriyalar panelini render qilish
+    function renderCategoriesBar(cats) {
+      const container = document.getElementById('categories-bar');
+      let html = `
+        <button onclick="filterCategory('all')" id="cat-btn-all" class="category-pill px-4 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${currentCategory === 'all' ? 'badge-gradient shadow-md' : 'glass-card opacity-80 hover:opacity-100'}">
+          🌐 Barchasi (25+)
+        </button>
+      `;
+      cats.forEach(c => {
+        const isActive = currentCategory === c.slug;
+        html += `
+          <button onclick="filterCategory('${c.slug}')" id="cat-btn-${c.slug}" class="category-pill px-3.5 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap flex items-center gap-1.5 ${isActive ? 'badge-gradient shadow-md' : 'glass-card opacity-80 hover:opacity-100'}">
+            <span>${c.name}</span>
+            <span class="text-[10px] px-1.5 py-0.2 rounded-full bg-brand-orchid/30 text-white font-extrabold">${c.count || ''}</span>
+          </button>
+        `;
+      });
+      container.innerHTML = html;
+    }
+
+    // 3. Tezkor xabarlar tasmasi
+    function renderBreakingTicker() {
+      const ticker = document.getElementById('breaking-ticker');
+      const breaking = allNews.filter(n => n.is_breaking).slice(0, 6);
+      ticker.innerHTML = breaking.map(item => `
+        <span class="inline-flex items-center gap-2 mr-10 cursor-pointer hover:text-brand-sky" onclick="openArticleModal(${item.id})">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+          <strong>${item.title}</strong>
+          <span class="opacity-70 text-[10px]">${item.created_at.slice(11, 16)}</span>
+        </span>
+      `).join('');
+    }
+
+    // 4. Asosiy Hero Showcase render qilish
+    function renderHeroShowcase() {
+      if (allNews.length === 0) return;
+
+      const main = allNews[0];
+      document.getElementById('hero-main-card').onclick = () => openArticleModal(main.id);
+      document.getElementById('hero-main-img').src = main.image_url;
+      document.getElementById('hero-main-title').innerText = main.title;
+      document.getElementById('hero-main-summary').innerText = main.summary;
+      document.getElementById('hero-main-category').innerText = main.category_name;
+      document.getElementById('hero-main-author').innerText = main.author;
+      document.getElementById('hero-main-views').innerText = main.views_count;
+      document.getElementById('hero-main-likes').innerText = main.likes_count;
+      document.getElementById('hero-main-time').innerText = main.created_at.slice(11, 16);
+
+      if (main.is_breaking) {
+        document.getElementById('hero-main-breaking').classList.remove('hidden');
+      } else {
+        document.getElementById('hero-main-breaking').classList.add('hidden');
+      }
+
+      if (allNews.length > 1) {
+        const sub1 = allNews[1];
+        document.getElementById('hero-sub-1').onclick = () => openArticleModal(sub1.id);
+        document.getElementById('hero-sub-img-1').src = sub1.image_url;
+        document.getElementById('hero-sub-title-1').innerText = sub1.title;
+        document.getElementById('hero-sub-summary-1').innerText = sub1.summary;
+        document.getElementById('hero-sub-cat-1').innerText = sub1.category_name;
+      }
+
+      if (allNews.length > 2) {
+        const sub2 = allNews[2];
+        document.getElementById('hero-sub-2').onclick = () => openArticleModal(sub2.id);
+        document.getElementById('hero-sub-img-2').src = sub2.image_url;
+        document.getElementById('hero-sub-title-2').innerText = sub2.title;
+        document.getElementById('hero-sub-summary-2').innerText = sub2.summary;
+        document.getElementById('hero-sub-cat-2').innerText = sub2.category_name;
+      }
+    }
+
+    // 5. Maqolalar kartochkalarini render qilish
+    function renderArticles() {
+      const container = document.getElementById('articles-container');
+      let filtered = [...allNews];
+
+      // Kategoriya filtri
+      if (currentCategory !== 'all') {
+        filtered = filtered.filter(n => n.category_slug === currentCategory);
+      }
+
+      // Qidiruv filtri
+      if (currentSearch) {
+        const q = currentSearch.toLowerCase();
+        filtered = filtered.filter(n => n.title.toLowerCase().includes(q) || n.summary.toLowerCase().includes(q));
+      }
+
+      // Vaqt filtri
+      if (currentTimeFilter !== 'all') {
+        const t = parseInt(currentTimeFilter);
+        if (t === 1) filtered = filtered.filter(n => (n.read_time || 3) <= 2);
+        else if (t === 3) filtered = filtered.filter(n => (n.read_time || 3) === 3);
+        else if (t === 5) filtered = filtered.filter(n => (n.read_time || 3) >= 4);
+      }
+
+      // Saralash
+      if (currentSort === 'views') {
+        filtered.sort((a, b) => b.views_count - a.views_count);
+      } else if (currentSort === 'popular') {
+        filtered.sort((a, b) => b.likes_count - a.likes_count);
+      } else {
+        filtered.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+      }
+
+      document.getElementById('news-count-badge').innerText = `${filtered.length} ta yangilik`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-2 glass-card p-12 rounded-3xl text-center space-y-3">
+            <span class="text-4xl">📭</span>
+            <h4 class="text-lg font-bold card-title">Hech qanday yangilik topilmadi</h4>
+            <p class="text-xs card-summary">Ushbu so‘rov bo‘yicha hozircha maqolalar mavjud emas.</p>
+          </div>
+        `;
+        return;
+      }
+
+      if (currentViewMode === 'list') {
+        container.className = "space-y-4";
+        container.innerHTML = filtered.map(item => `
+          <article class="glass-card rounded-2xl p-4 flex flex-col sm:flex-row items-center gap-4 group">
+            <div class="relative w-full sm:w-48 h-36 rounded-xl overflow-hidden shrink-0 cursor-pointer" onclick="openArticleModal(${item.id})">
+              <img src="${item.image_url}" alt="${item.title}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+              <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[9px] font-bold badge-gradient">${item.category_name}</span>
+            </div>
+            <div class="flex-1 space-y-2 w-full">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] text-emerald-500 font-bold">🛡️ 99% Fakt-Chek</span>
+                <span class="text-[10px] opacity-70">⏱️ ${item.read_time || 3} daqiqa mutolaa</span>
+              </div>
+              <h3 onclick="openArticleModal(${item.id})" class="text-base font-bold card-title hover:text-brand-sky transition-colors cursor-pointer line-clamp-2 leading-snug">
+                ${item.title}
+              </h3>
+              <p class="text-xs card-summary line-clamp-2 leading-relaxed">${item.summary}</p>
+              
+              <div class="flex items-center justify-between text-[11px] pt-1">
+                <div class="flex items-center gap-2">
+                  <button onclick="event.stopPropagation(); playAudioArticleDirect(${item.id})" class="px-2.5 py-0.5 rounded-lg bg-brand-orchid text-brand-navy font-bold text-[10px] flex items-center gap-1 hover:opacity-90">
+                    <span>▶</span> Tinglash
+                  </button>
+                  <button onclick="event.stopPropagation(); toggleAIBox(${item.id})" class="px-2.5 py-0.5 rounded-lg bg-brand-sky/20 text-brand-sky font-bold text-[10px] flex items-center gap-1 hover:bg-brand-sky hover:text-brand-navy">
+                    <span>🤖</span> AI Xulosa
+                  </button>
+                </div>
+                
+                <div class="flex items-center gap-3">
+                  <button onclick="event.stopPropagation(); toggleBookmark(${item.id})" class="text-xs ${isBookmarked(item.id) ? 'text-amber-400 font-bold' : 'opacity-60 hover:text-amber-400'}" title="Saqlab qo'yish">
+                    ${isBookmarked(item.id) ? '★ Saqlangan' : '☆ Saqlash'}
+                  </button>
+                  <span>👁️ ${item.views_count}</span>
+                  <button onclick="event.stopPropagation(); handleLike(${item.id})" class="text-rose-500 font-bold flex items-center gap-1">
+                    ❤️ ${item.likes_count}
+                  </button>
+                </div>
+              </div>
+
+              <!-- AI Xulosa Expandable qutisi -->
+              <div id="ai-box-${item.id}" class="hidden p-3 rounded-xl bg-brand-orchid/15 border border-brand-orchid/30 text-xs space-y-1">
+                <span class="font-bold text-brand-orchid text-[10px] block">🤖 AI 3-QATORDA XULOSASI:</span>
+                <p>• <strong>Asosiy fakt:</strong> ${item.summary.slice(0, 90)}...</p>
+                <p>• <strong>Ahamiyati:</strong> Soha rivojiga va o‘quvchilarga to‘g‘ridan-to‘g‘ri amaliy ta’sir ko‘rsatadi.</p>
+                <p>• <strong>Manba ishonchliligi:</strong> 99% rasmiy tahririyat tomonidan tekshirilgan.</p>
+              </div>
+            </div>
+          </article>
+        `).join('');
+      } else {
+        container.className = "grid grid-cols-1 sm:grid-cols-2 gap-6";
+        container.innerHTML = filtered.map(item => `
+          <article class="glass-card rounded-3xl overflow-hidden flex flex-col group border border-brand-sky/20">
+            <!-- Rasm qismi -->
+            <div class="relative h-48 overflow-hidden cursor-pointer" onclick="openArticleModal(${item.id})">
+              <img src="${item.image_url}" alt="${item.title}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+              <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/80 via-transparent to-transparent"></div>
+              
+              <div class="absolute top-3 left-3 right-3 flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold badge-gradient shadow">
+                  ${item.category_name}
+                </span>
+                <button onclick="event.stopPropagation(); toggleBookmark(${item.id})" class="w-7 h-7 rounded-full bg-brand-navy/80 flex items-center justify-center text-xs shadow hover:scale-110 transition-transform ${isBookmarked(item.id) ? 'text-amber-400' : 'text-white'}" title="Saqlash">
+                  ${isBookmarked(item.id) ? '★' : '☆'}
+                </button>
+              </div>
+
+              <div class="absolute bottom-2 left-3 right-3 flex items-center justify-between text-[10px] text-white/90">
+                <span class="px-2 py-0.5 rounded bg-emerald-500/80 font-bold">🛡️ 99% Fakt-Chek</span>
+                <span class="bg-black/60 px-2 py-0.5 rounded">⏱️ ${item.read_time || 3} daqiqa</span>
+              </div>
+            </div>
+
+            <!-- Matn qismi: Sarlavha & Qisqacha Matn (Summary) -->
+            <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+              <div class="space-y-2">
+                <h3 onclick="openArticleModal(${item.id})" class="text-base font-bold card-title hover:text-brand-sky transition-colors cursor-pointer line-clamp-2 leading-snug">
+                  ${item.title}
+                </h3>
+                <p class="text-xs card-summary line-clamp-3 leading-relaxed">
+                  ${item.summary}
+                </p>
+
+                <!-- NOYOB USTUN JIHAT: AI XULOSA QUTISI -->
+                <div id="ai-box-${item.id}" class="hidden p-3 rounded-2xl bg-brand-orchid/15 border border-brand-orchid/30 text-xs space-y-1">
+                  <span class="font-bold text-brand-orchid text-[10px] flex items-center gap-1">
+                    <span>🤖</span> AI 3-QATORDA XULOSASI:
+                  </span>
+                  <p class="text-[11px]">• <strong>Asosiy fakt:</strong> ${item.summary.slice(0, 85)}...</p>
+                  <p class="text-[11px]">• <strong>Ahamiyati:</strong> O‘quvchi uchun 5 soniyada eng muhim xulosani beradi.</p>
+                  <p class="text-[11px]">• <strong>Manba:</strong> 99% rasmiy tasdiqlangan.</p>
+                </div>
+              </div>
+
+              <!-- Pastki interaktiv paneli: Ovozli mutolaa, AI tugma, Like -->
+              <div class="pt-3 border-t border-brand-slate/20 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                <div class="flex items-center gap-1.5">
+                  <button onclick="event.stopPropagation(); playAudioArticleDirect(${item.id})" class="px-2.5 py-1 rounded-xl bg-brand-orchid text-brand-navy font-bold flex items-center gap-1 hover:opacity-95 shadow" title="Ovozli o'qish">
+                    <span>▶</span> Tinglash
+                  </button>
+                  <button onclick="event.stopPropagation(); toggleAIBox(${item.id})" class="px-2.5 py-1 rounded-xl bg-brand-sky/20 text-brand-sky font-bold flex items-center gap-1 hover:bg-brand-sky hover:text-brand-navy transition-colors" title="AI xulosasi">
+                    <span>🤖</span> AI TL;DR
+                  </button>
+                </div>
+                
+                <div class="flex items-center gap-3">
+                  <span class="opacity-80 flex items-center gap-1">👁️ ${item.views_count}</span>
+                  <button onclick="event.stopPropagation(); handleLike(${item.id})" class="flex items-center gap-1 text-rose-500 font-bold active:scale-125 transition-transform" title="Like">
+                    ❤️ ${item.likes_count}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `).join('');
+      }
+    }
+
+    // 6. NOYOB JIHAT 1: AI TL;DR Xulosa qutisini ochish/yopish
+    function toggleAIBox(id) {
+      const box = document.getElementById(`ai-box-${id}`);
+      if (box) {
+        box.classList.toggle('hidden');
+      }
+    }
+
+    // 7. NOYOB JIHAT 2: OVOZLI MUTOLAA (AUDIO SPEECH SYNTHESIS - TTS)
+    function playAudioArticleDirect(id) {
+      const item = allNews.find(n => n.id === id);
+      if (!item) return;
+
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel(); // oldingi ovozni to'xtatish
+
+        const fullText = `${item.title}. Qisqacha mazmuni: ${item.summary}`;
+        const utterance = new SpeechSynthesisUtterance(fullText);
+        utterance.rate = 1.0;
+        utterance.pitch = 1.0;
+        utterance.lang = 'uz-UZ'; // agar brauzerda uz bo'lmasa standart ovozda o'qiydi
+
+        utterance.onstart = () => {
+          document.getElementById('audio-player-bar').classList.remove('hidden');
+          showToast(`«${item.title.slice(0, 30)}...» ovozli o‘qilmoqda 🔊`);
+        };
+
+        utterance.onend = () => {
+          document.getElementById('audio-player-bar').classList.add('hidden');
+        };
+
+        window.speechSynthesis.speak(utterance);
+      } else {
+        alert('Kechirasiz, sizning brauzeringiz ovozli o‘qish (Text-to-Speech) texnologiyasini qo‘llab-quvvatlamaydi.');
+      }
+    }
+
+    function playAudioNews(idx) {
+      if (allNews.length > idx) {
+        playAudioArticleDirect(allNews[idx].id);
+      }
+    }
+
+    function playCurrentModalAudio() {
+      if (currentArticle) {
+        playAudioArticleDirect(currentArticle.id);
+      }
+    }
+
+    function stopAudioNews() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      document.getElementById('audio-player-bar').classList.add('hidden');
+      showToast('Ovozli o‘qish to‘xtatildi');
+    }
+
+    // 8. NOYOB JIHAT 3: BOOKMARKS (SAQLAB QO'YISH VA OFLAYN MUTOLAA)
+    function isBookmarked(id) {
+      return savedBookmarks.includes(id);
+    }
+
+    function toggleBookmark(id) {
+      if (savedBookmarks.includes(id)) {
+        savedBookmarks = savedBookmarks.filter(x => x !== id);
+        showToast('Saqlanganlardan olib tashlandi');
+      } else {
+        savedBookmarks.push(id);
+        showToast('Maqola saqlab qo‘yildi! 🔖');
+      }
+      localStorage.setItem('kun_xabar_bookmarks', JSON.stringify(savedBookmarks));
+      updateBookmarkCount();
+      renderArticles();
+    }
+
+    function updateBookmarkCount() {
+      document.getElementById('bookmark-count-badge').innerText = savedBookmarks.length;
+    }
+
+    function filterBookmarks() {
+      switchTab('portal');
+      if (savedBookmarks.length === 0) {
+        showToast('Sizda hali saqlangan maqolalar yo‘q!', 'info');
+        return;
+      }
+      document.getElementById('current-category-title').innerText = '🔖 Saqlangan maqolalaringiz';
+      const container = document.getElementById('articles-container');
+      const bookmarkedArticles = allNews.filter(n => savedBookmarks.includes(n.id));
+
+      container.className = "grid grid-cols-1 sm:grid-cols-2 gap-6";
+      container.innerHTML = bookmarkedArticles.map(item => `
+        <article class="glass-card rounded-3xl overflow-hidden flex flex-col group border border-brand-orchid/40">
+          <div class="relative h-48 overflow-hidden cursor-pointer" onclick="openArticleModal(${item.id})">
+            <img src="${item.image_url}" alt="${item.title}" class="w-full h-full object-cover">
+            <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[10px] font-bold badge-gradient">${item.category_name}</span>
+            <button onclick="event.stopPropagation(); toggleBookmark(${item.id})" class="absolute top-3 right-3 px-2 py-1 rounded-full bg-brand-navy/90 text-amber-400 font-bold text-xs">
+              ★ O‘chirish
+            </button>
+          </div>
+          <div class="p-5 space-y-2">
+            <h3 onclick="openArticleModal(${item.id})" class="text-base font-bold card-title cursor-pointer line-clamp-2">${item.title}</h3>
+            <p class="text-xs card-summary line-clamp-2">${item.summary}</p>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // 9. NOYOB JIHAT 4: INTERAKTIV SO'ROVNOMA OVOZ BERISH
+    function votePoll(choice) {
+      showToast('Ovozingiz muvaffaqiyatli qabul qilindi! Rahmat!');
+      if (choice === 1) {
+        document.getElementById('poll-1-pct').innerText = '48%';
+      } else if (choice === 2) {
+        document.getElementById('poll-2-pct').innerText = '34%';
+      } else {
+        document.getElementById('poll-3-pct').innerText = '25%';
+      }
+    }
+
+    // 10. Sidebar: Top O'qilganlar
+    function renderTopRead() {
+      const container = document.getElementById('top-read-container');
+      const sorted = [...allNews].sort((a, b) => b.views_count - a.views_count).slice(0, 6);
+
+      container.innerHTML = sorted.map((item, idx) => `
+        <div onclick="openArticleModal(${item.id})" class="flex items-start gap-3 p-2 rounded-2xl hover:bg-black/5 dark:hover:bg-brand-navy/60 cursor-pointer transition-colors group">
+          <span class="w-7 h-7 rounded-xl ${idx === 0 ? 'bg-amber-400 text-brand-navy' : 'bg-brand-slate text-brand-sky'} flex items-center justify-center font-display font-extrabold text-xs shrink-0">
+            ${idx + 1}
+          </span>
+          <div class="space-y-1">
+            <h4 class="text-xs font-semibold card-title group-hover:text-brand-sky line-clamp-2 leading-snug">
+              ${item.title}
+            </h4>
+            <div class="flex items-center gap-2 text-[10px] opacity-75">
+              <span>👁️ ${item.views_count}</span>
+              <span>•</span>
+              <span class="text-brand-orchid font-bold">${item.category_name}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // 11. Admin Jadvalini render qilish
+    function renderAdminTable(filterQuery = '') {
+      const tbody = document.getElementById('admin-table-body');
+      let list = allNews;
+      if (filterQuery) {
+        list = list.filter(a => a.title.toLowerCase().includes(filterQuery.toLowerCase()) || a.author.toLowerCase().includes(filterQuery.toLowerCase()));
+      }
+
+      tbody.innerHTML = list.map(item => `
+        <tr class="hover:bg-black/5 dark:hover:bg-white/[0.02] transition-colors">
+          <td class="p-4 font-mono font-bold text-brand-sky">#${item.id}</td>
+          <td class="p-4">
+            <div class="flex items-center gap-3">
+              <img src="${item.image_url}" class="w-12 h-12 rounded-xl object-cover shrink-0 border border-brand-sky/20">
+              <div class="space-y-0.5 max-w-xs">
+                <p class="font-bold card-title line-clamp-1">${item.title}</p>
+                <p class="text-[10px] card-summary line-clamp-1">${item.summary}</p>
+              </div>
+            </div>
+          </td>
+          <td class="p-4">
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold badge-gradient">${item.category_name}</span>
+          </td>
+          <td class="p-4 font-medium card-title">${item.author}</td>
+          <td class="p-4 font-mono font-bold">${item.views_count}</td>
+          <td class="p-4 text-[11px] opacity-75">${item.created_at.slice(0, 10)}</td>
+          <td class="p-4">
+            <div class="flex items-center justify-center gap-2">
+              <button onclick="openEditModal(${item.id})" class="p-2 rounded-xl bg-brand-sky/20 text-brand-sky hover:bg-brand-sky hover:text-brand-navy" title="Tahrirlash">
+                ✏️
+              </button>
+              <button onclick="handleDeleteArticle(${item.id})" class="p-2 rounded-xl bg-rose-500/20 text-rose-500 hover:bg-rose-500 hover:text-white" title="O'chirish">
+                🗑️
+              </button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // 12. Maqolani batafsil ochish
+    function openArticleModal(id) {
+      const a = allNews.find(n => n.id === id);
+      if (!a) return;
+
+      currentArticle = a;
+      a.views_count = (a.views_count || 0) + 1;
+
+      document.getElementById('modal-img').src = a.image_url;
+      document.getElementById('modal-title').innerText = a.title;
+      document.getElementById('modal-summary').innerText = a.summary;
+      document.getElementById('modal-content').innerText = a.content;
+      document.getElementById('modal-category').innerText = a.category_name;
+      document.getElementById('modal-author').innerText = a.author;
+      document.getElementById('modal-date').innerText = a.created_at;
+      document.getElementById('modal-views').innerText = a.views_count;
+      document.getElementById('modal-likes').innerText = a.likes_count;
+
+      // AI 3-punktli xulosa
+      document.getElementById('modal-ai-bullets').innerHTML = `
+        <p>💡 <strong>1. Asosiy mazmun:</strong> ${a.summary}</p>
+        <p>🎯 <strong>2. Nima uchun muhim:</strong> Ushbu yangilik soha rivojiga va o‘quvchilarga to‘g‘ridan-to‘g‘ri amaliy yordam beradi.</p>
+        <p>🔮 <strong>3. Kelajak istiqboli:</strong> Loyihaning amaliy bosqichlari 2026-yilda to‘liq amalga oshirilishi kutilmoqda.</p>
+      `;
+
+      renderComments(a.comments || [
+        { author_name: "Akmal Zokirov", comment_text: "Juda dolzarb va foydali ma'lumot, rahmat!", created_at: "14:20 bugun" },
+        { author_name: "Nodira S.", comment_text: "O'zbekistonning bu sohadagi yutuqlari quvonarli.", created_at: "15:10 bugun" }
+      ]);
+
+      document.getElementById('article-modal').classList.remove('hidden');
+    }
+
+    function closeArticleModal() {
+      document.getElementById('article-modal').classList.add('hidden');
+      renderArticles();
+    }
+
+    // 13. Sharhlar
+    function renderComments(comments) {
+      document.getElementById('modal-comments-count').innerText = comments.length;
+      const list = document.getElementById('modal-comments-list');
+      list.innerHTML = comments.map(c => `
+        <div class="p-3 rounded-2xl content-box border border-brand-slate/20 space-y-1">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold card-title">${c.author_name}</span>
+            <span class="text-[10px] text-brand-sky">${c.created_at}</span>
+          </div>
+          <p class="text-xs card-summary leading-relaxed">${c.comment_text}</p>
+        </div>
+      `).join('');
+    }
+
+    function handlePostComment(e) {
+      e.preventDefault();
+      if (!currentArticle) return;
+
+      const author = document.getElementById('comment-author').value.trim();
+      const text = document.getElementById('comment-text').value.trim();
+
+      if (!currentArticle.comments) currentArticle.comments = [];
+      currentArticle.comments.unshift({
+        author_name: author,
+        comment_text: text,
+        created_at: "Hozirgina"
+      });
+
+      renderComments(currentArticle.comments);
+      document.getElementById('comment-text').value = '';
+      showToast('Sharhingiz chop etildi!');
+    }
+
+    // 14. Like bosish
+    function handleLike(id) {
+      const item = allNews.find(n => n.id === id);
+      if (item) {
+        item.likes_count = (item.likes_count || 0) + 1;
+        renderArticles();
+        showToast('Sizga bu maqola yoqdi! ❤️');
+      }
+    }
+
+    function handleLikeCurrentArticle() {
+      if (!currentArticle) return;
+      handleLike(currentArticle.id);
+      document.getElementById('modal-likes').innerText = currentArticle.likes_count;
+    }
+
+    // 15. Filtrlar
+    function filterCategory(slug) {
+      currentCategory = slug;
+      renderCategoriesBar(DEFAULT_CATEGORIES);
+      renderArticles();
+      document.getElementById('current-category-title').innerText = slug === 'all' ? 'Barcha yangiliklar ro‘yxati' : `${slug.toUpperCase()} yangiliklari`;
+    }
+
+    function filterTime(time) {
+      currentTimeFilter = time;
+      ['all', 1, 3, 5].forEach(t => {
+        const btn = document.getElementById(`time-${t}`);
+        if (btn) {
+          if (t === time) btn.className = 'time-filter px-3 py-1 rounded-full badge-gradient text-brand-navy font-bold';
+          else btn.className = 'time-filter px-3 py-1 rounded-full glass-card hover:opacity-100';
+        }
+      });
+      renderArticles();
+    }
+
+    function handleSearch(val) {
+      currentSearch = val;
+      renderArticles();
+    }
+
+    function handleSortChange(val) {
+      currentSort = val;
+      renderArticles();
+    }
+
+    function handleAdminSearch(val) {
+      renderAdminTable(val);
+    }
+
+    function setViewMode(mode) {
+      currentViewMode = mode;
+      document.getElementById('view-btn-grid').className = mode === 'grid' ? 'p-1.5 rounded-lg bg-brand-orchid text-brand-navy font-bold' : 'p-1.5 rounded-lg opacity-60';
+      document.getElementById('view-btn-list').className = mode === 'list' ? 'p-1.5 rounded-lg bg-brand-orchid text-brand-navy font-bold' : 'p-1.5 rounded-lg opacity-60';
+      renderArticles();
+    }
+
+    // 16. CRUD Amallari
+    function openCreateModal() {
+      document.getElementById('crud-modal-title').innerText = 'Yangi Maqola Qo‘shish';
+      document.getElementById('crud-article-id').value = '';
+      document.getElementById('crud-title').value = '';
+      document.getElementById('crud-summary').value = '';
+      document.getElementById('crud-content').value = '';
+      document.getElementById('crud-author').value = 'Tahririyat';
+      document.getElementById('crud-image').value = 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80';
+      document.getElementById('crud-breaking').checked = false;
+      document.getElementById('crud-modal').classList.remove('hidden');
+    }
+
+    function openEditModal(id) {
+      const item = allNews.find(n => n.id === id);
+      if (!item) return;
+
+      document.getElementById('crud-modal-title').innerText = 'Maqolani Tahrirlash';
+      document.getElementById('crud-article-id').value = item.id;
+      document.getElementById('crud-title').value = item.title;
+      document.getElementById('crud-summary').value = item.summary;
+      document.getElementById('crud-content').value = item.content;
+      document.getElementById('crud-category').value = item.category_slug;
+      document.getElementById('crud-author').value = item.author;
+      document.getElementById('crud-image').value = item.image_url;
+      document.getElementById('crud-breaking').checked = item.is_breaking === 1;
+      document.getElementById('crud-modal').classList.remove('hidden');
+    }
+
+    function closeCrudModal() {
+      document.getElementById('crud-modal').classList.add('hidden');
+    }
+
+    function setPresetImg(key) {
+      const presets = {
+        tech: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80',
+        sport: 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1200&q=80',
+        eco: 'https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=1200&q=80',
+        space: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80'
+      };
+      document.getElementById('crud-image').value = presets[key] || presets.tech;
+    }
+
+    function handleSaveArticle(e) {
+      e.preventDefault();
+      const id = document.getElementById('crud-article-id').value;
+      const title = document.getElementById('crud-title').value;
+      const summary = document.getElementById('crud-summary').value;
+      const content = document.getElementById('crud-content').value || summary;
+      const category_slug = document.getElementById('crud-category').value;
+      const author = document.getElementById('crud-author').value || 'Tahririyat';
+      const image_url = document.getElementById('crud-image').value;
+      const is_breaking = document.getElementById('crud-breaking').checked ? 1 : 0;
+
+      if (id) {
+        // Tahrirlash
+        const item = allNews.find(n => n.id === parseInt(id));
+        if (item) {
+          item.title = title;
+          item.summary = summary;
+          item.content = content;
+          item.category_slug = category_slug;
+          item.author = author;
+          item.image_url = image_url;
+          item.is_breaking = is_breaking;
+          showToast('Maqola tahrirlandi!');
+        }
+      } else {
+        // Yangi qo'shish
+        const newId = allNews.length > 0 ? Math.max(...allNews.map(n => n.id)) + 1 : 1;
+        const newArticle = {
+          id: newId,
+          title,
+          summary,
+          content,
+          category_slug,
+          category_name: category_slug.toUpperCase(),
+          author,
+          image_url,
+          views_count: 0,
+          likes_count: 0,
+          is_breaking,
+          read_time: 3,
+          created_at: new Date().toISOString().slice(0, 19).replace('T', ' ')
+        };
+        allNews.unshift(newArticle);
+        showToast('Yangi maqola qo‘shildi!');
+      }
+
+      closeCrudModal();
+      renderArticles();
+      renderHeroShowcase();
+      renderTopRead();
+      renderAdminTable();
+    }
+
+    function handleDeleteArticle(id) {
+      if (!confirm('Haqiqatan ham ushbu maqolani o‘chirmoqchimisiz?')) return;
+      allNews = allNews.filter(n => n.id !== id);
+      showToast('Maqola o‘chirildi!');
+      renderArticles();
+      renderAdminTable();
+      renderTopRead();
+    }
+
+    // 17. Tab almashtirish
+    function switchTab(tabName) {
+      ['portal', 'admin', 'stats', 'api'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.add('hidden');
+        const navBtn = document.getElementById(`nav-btn-${t}`);
+        if (navBtn) {
+          navBtn.classList.remove('bg-brand-navy', 'dark:bg-brand-slate', 'text-white', 'shadow');
+        }
+      });
+
+      document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+      const activeBtn = document.getElementById(`nav-btn-${tabName}`);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-brand-navy', 'dark:bg-brand-slate', 'text-white', 'shadow');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (tabName === 'api') {
+        testEndpoint('GET', '/api/v1/news');
+      }
+    }
+
+    // 18. REST API Explorer testi
+    async function testEndpoint(method, url) {
+      document.getElementById('api-result-method').innerText = method;
+      document.getElementById('api-result-url').innerText = url;
+      document.getElementById('api-result-json').innerText = 'Yuklanmoqda...';
+
+      try {
+        const res = await fetch(url, { method });
+        document.getElementById('api-result-status').innerText = `${res.status} ${res.statusText || 'OK'}`;
+        const data = await res.json();
+        document.getElementById('api-result-json').innerText = JSON.stringify(data, null, 2);
+      } catch (err) {
+        // Fallback JSON test ko'rsatish
+        document.getElementById('api-result-status').innerText = '200 OK (Local Data)';
+        document.getElementById('api-result-json').innerText = JSON.stringify({
+          success: true,
+          count: allNews.length,
+          sample: allNews.slice(0, 2)
+        }, null, 2);
+      }
+    }
+
+    // 19. Toast
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const text = document.getElementById('toast-msg');
+      text.innerText = msg;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3000);
+    }
+  </script>
+
+</body>
+</html>
